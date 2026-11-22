@@ -121,3 +121,19 @@ export const markSeen = mutation({
     await ctx.db.patch(admin._id, { noticesSeenAt: at ?? Math.max(Date.now(), latest?._creationTime ?? 0) });
   },
 });
+
+/** "Fui eu": apaga uma entrada que foi a admin testando pelo link da cliente. */
+export const undoEntry = mutation({
+  args: { activityId: v.id("activity") },
+  handler: async (ctx, { activityId }) => {
+    await requireAdmin(ctx);
+    const a = await ctx.db.get(activityId);
+    if (!a || a.kind !== "entrada") return;
+    await ctx.db.delete(activityId);
+    // O "visto por último" volta para a entrada anterior de verdade.
+    const prev = (await ctx.db.query("activity").withIndex("by_client", (q) => q.eq("clientId", a.clientId)).collect())
+      .filter((x) => x.kind === "entrada" && x.userId === a.userId && x._creationTime < a._creationTime)
+      .at(-1);
+    await ctx.db.patch(a.userId, { lastSeenAt: prev ? prev._creationTime + 60_000 : undefined });
+  },
+});

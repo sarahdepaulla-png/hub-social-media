@@ -46,6 +46,7 @@ type Client = NonNullable<ReturnType<typeof useQuery<typeof api.presence.feed>>>
 
 function ClientCard({ c, now }: { c: Client; now: number }) {
   const [all, setAll] = useState(false);
+  const undo = useMutation(api.presence.undoEntry);
   const shown = all ? c.items : c.items.slice(0, 5);
   return (
     <article className="flex flex-col gap-4 rounded-[22px] bg-white p-5">
@@ -108,6 +109,15 @@ function ClientCard({ c, now }: { c: Client; now: number }) {
                   </span>
                   {ago(it.at, now)}
                   {it.unread && <span className="font-bold text-rosa-forte">Novo</span>}
+                  {it.kind === "entrada" && (
+                    <button
+                      type="button"
+                      onClick={() => window.confirm("Essa entrada foi você testando pelo link da cliente? Ela some dos Avisos.") && void undo({ activityId: it._id })}
+                      className="font-semibold text-rosa-forte underline"
+                    >
+                      Fui eu, apagar
+                    </button>
+                  )}
                 </span>
               </li>
             );

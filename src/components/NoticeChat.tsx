@@ -3,6 +3,7 @@
 import { useMutation, useQuery } from "convex/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "@convex/_generated/api";
+import { isStudioDevice } from "@/lib/studioDevice";
 
 type Answer = "continuar" | "pensar";
 
@@ -69,6 +70,9 @@ export function NoticeChat({ slug }: { slug: string }) {
   const [after, setAfter] = useState(0);
   const end = useRef<HTMLDivElement>(null);
 
+  // No navegador do estúdio (ex.: Sarah testando pelo link da cliente) vira prévia: não conta.
+  const [studio] = useState(() => isStudioDevice());
+  const preview = !!data?.preview || studio;
   const answer = local ?? data?.answer ?? null;
   const you = data?.plural ? "vocês" : "você";
   const youObj = data?.plural ? "vocês" : "você";
@@ -134,8 +138,8 @@ export function NoticeChat({ slug }: { slug: string }) {
   }, [open, local, after, thanks.length]);
 
   useEffect(() => {
-    if (open && data && !data.seenAt && !data.preview) void seen({ slug }).catch(() => undefined);
-  }, [open, data, seen, slug]);
+    if (open && data && !data.seenAt && !preview) void seen({ slug }).catch(() => undefined);
+  }, [open, data, seen, slug, preview]);
 
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -149,7 +153,7 @@ export function NoticeChat({ slug }: { slug: string }) {
   const send = (a: Answer) => {
     setLocal(a);
     setAfter(0);
-    if (!data.preview) void reply({ slug, answer: a }).catch(() => undefined);
+    if (!preview) void reply({ slug, answer: a }).catch(() => undefined);
   };
 
   return (
@@ -189,7 +193,7 @@ export function NoticeChat({ slug }: { slug: string }) {
           </header>
 
           <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-3 py-4" aria-live="polite">
-            {data.preview && <p className="mb-1 rounded-xl bg-white/70 px-3 py-2 text-center text-xs text-texto-3">Prévia: é assim que a cliente vê. Tocar nos botões aqui não conta como resposta.</p>}
+            {preview && <p className="mb-1 rounded-xl bg-white/70 px-3 py-2 text-center text-xs text-texto-3">Prévia: é assim que a cliente vê. Tocar nos botões aqui não conta como resposta.</p>}
             {script.slice(0, visible).map((m, i) => (
               <Bubble key={i}>{m}</Bubble>
             ))}

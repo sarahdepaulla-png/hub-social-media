@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMutation, useQuery } from "convex/react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@convex/_generated/api";
+import type { Id } from "@convex/_generated/dataModel";
 import { Asterisk, Avatar, Loading } from "@/components/brand";
 import { stamp } from "@/lib/dates";
 
@@ -112,7 +113,7 @@ function ClientCard({ c, now }: { c: Client; now: number }) {
                   {it.kind === "entrada" && (
                     <button
                       type="button"
-                      onClick={() => window.confirm("Essa entrada foi você testando pelo link da cliente? Ela some dos Avisos.") && void undo({ activityId: it._id })}
+                      onClick={() => window.confirm("Essa entrada foi você testando pelo link da cliente? Ela some dos Avisos.") && void undo({ activityId: it._id as Id<"activity"> })}
                       className="font-semibold text-rosa-forte underline"
                     >
                       Fui eu, apagar

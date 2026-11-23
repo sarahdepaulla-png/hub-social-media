@@ -14,6 +14,7 @@ import { TrashButton } from "@/components/Trash";
 import { errorText } from "@/components/content/DecisionSheet";
 import { currentMonth, longDate, monthGrid, monthName, shiftMonth, todayISO } from "@/lib/dates";
 import { FORMAT, PLATFORM, STATUS, type Format, type Platform, type Status } from "@/lib/labels";
+import { DragGhost, useTouchDrag } from "@/components/calendar/useTouchDrag";
 
 const WEEK_SHORT = ["D", "S", "T", "Q", "Q", "S", "S"];
 const WEEK_LONG = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
@@ -24,10 +25,12 @@ type Card = FunctionReturnType<typeof api.calendar.month>["contents"][number];
 type Opp = FunctionReturnType<typeof api.calendar.month>["opportunities"][number];
 
 /** Uma peça na agenda do celular, com "Mudar dia" para a admin. */
-function PieceRow({ item, tone, base, admin, onMove }: { item: Card; tone: number; base: string; admin: boolean; onMove: (id: string, day: string) => void }) {
+type Bind = ReturnType<typeof useTouchDrag>["bind"];
+
+function PieceRow({ item, tone, base, admin, onMove, bind, dragging }: { item: Card; tone: number; base: string; admin: boolean; onMove: (id: string, day: string) => void; bind?: Bind; dragging?: boolean }) {
   return (
-    <div className="flex gap-3.5">
-      <Link href={`${base}/c/${item._id}`} className="shrink-0">
+    <div className={`flex gap-3.5 ${dragging ? "opacity-40" : ""}`}>
+      <Link href={`${base}/c/${item._id}`} className="relative shrink-0" {...(admin && bind ? bind({ id: item._id, day: item.date, cover: item.coverUrl, title: item.title }) : {})}>
         <Thumb url={item.coverUrl} tone={tone} label={item.coverUrl ? undefined : FORMAT[item.format]} className="h-[100px] w-20 rounded-lg" />
       </Link>
       <span className="flex min-w-0 flex-col gap-1.5 pt-0.5">
@@ -68,7 +71,13 @@ function MonthList({
   admin,
   today,
   onMove,
+  bind,
+  drag,
+  over,
 }: {
+  bind: Bind;
+  drag: string | null;
+  over: string | null;
   days: string[];
   byDay: Map<string, Card[]>;
   oppsByDay: Map<string, Opp[]>;
@@ -82,7 +91,11 @@ function MonthList({
   return (
     <ol className="flex flex-col gap-3">
       {days.map((day) => (
-        <li key={day} className={`flex flex-col gap-3 rounded-peca bg-white p-4 ${day === today ? "shadow-[inset_0_0_0_3px_var(--color-rosa)]" : ""}`}>
+        <li
+          key={day}
+          data-drop-day={day}
+          className={`flex flex-col gap-3 rounded-peca p-4 ${over === day ? "bg-[#FFE3F1] outline outline-2 outline-rosa-forte" : "bg-white"} ${day === today ? "shadow-[inset_0_0_0_3px_var(--color-rosa)]" : ""}`}
+        >
           <h2 className="flex items-baseline gap-2">
             <span className="text-[30px] font-extrabold leading-none tracking-[-0.05em]">{day.slice(8)}</span>
             <span className="text-sm capitalize text-texto-2">{longDate(day).split(",")[0]}</span>
@@ -94,7 +107,7 @@ function MonthList({
             </span>
           ))}
           {(byDay.get(day) ?? []).map((c, i) => (
-            <PieceRow key={c._id} item={c} tone={i + Number(day.slice(8))} base={base} admin={admin} onMove={onMove} />
+            <PieceRow key={c._id} item={c} tone={i + Number(day.slice(8))} base={base} admin={admin} onMove={onMove} bind={bind} dragging={drag === c._id} />
           ))}
         </li>
       ))}
@@ -163,6 +176,12 @@ function CalendarView() {
       setError(errorText(err));
     }
   };
+
+  // Celular: segurar a peça e arrastar até o dia.
+  const touch = useTouchDrag((id, day) => {
+    void moveTo(id, day);
+    setSelected(day);
+  });
 
   const drop = async (day: string) => {
     setOverDay(null);
@@ -269,6 +288,10 @@ function CalendarView() {
         <>
           {/* Celular: mês em grade (com agenda do dia) ou lista completa do mês */}
           <div className="md:hidden">
+            <DragGhost drag={touch.drag} over={touch.over} label={(d) => longDate(d).split(",").slice(0, 2).join(",")} />
+            {admin && (
+              <p className="mb-3 px-2 text-[13px] text-texto-2">Para mudar o dia, segure a capa do post e arraste até a data.</p>
+            )}
             <div role="group" aria-label="Modo de ver" className="mb-4 grid grid-cols-2 rounded-full bg-white p-1">
               {(["mes", "lista"] as const).map((v) => (
                 <button
@@ -293,6 +316,9 @@ function CalendarView() {
                 admin={admin}
                 today={today}
                 onMove={moveTo}
+                bind={touch.bind}
+                drag={touch.drag?.id ?? null}
+                over={touch.over}
               />
             ) : (
             <>
@@ -317,9 +343,10 @@ function CalendarView() {
                     key={day}
                     type="button"
                     onClick={() => setSelected(day)}
+                    data-drop-day={day}
                     aria-pressed={sel}
                     aria-label={`${longDate(day)}, ${items.length} ${items.length === 1 ? "conteúdo" : "conteúdos"}`}
-                    className={`flex h-[78px] flex-col items-center gap-[3px] rounded-md bg-white p-[3px] ${sel ? "outline outline-2 -outline-offset-2 outline-vinho" : ""}`}
+                    className={`flex h-[78px] flex-col items-center gap-[3px] rounded-md p-[3px] ${touch.over === day ? "bg-[#FFE3F1] outline outline-2 -outline-offset-2 outline-rosa-forte" : sel ? "bg-white outline outline-2 -outline-offset-2 outline-vinho" : "bg-white"}`}
                   >
                     <span
                       className={`text-[15px] font-extrabold leading-none tracking-[-0.03em] ${day === today ? "rounded-full bg-rosa px-1.5 py-0.5" : ""}`}
@@ -332,7 +359,12 @@ function CalendarView() {
                     )}
                     {items[0] && (
                       <>
-                        <Thumb url={items[0].coverUrl} tone={Number(day.slice(8))} className="w-full flex-1 rounded-[4px]" />
+                        <span
+                          className={`flex w-full flex-1 ${touch.drag?.id === items[0]._id ? "opacity-40" : ""}`}
+                          {...(admin ? touch.bind({ id: items[0]._id, day, cover: items[0].coverUrl, title: items[0].title }) : {})}
+                        >
+                          <Thumb url={items[0].coverUrl} tone={Number(day.slice(8))} className="w-full flex-1 rounded-[4px]" />
+                        </span>
                         <span className="flex gap-0.5">
                           {items.slice(0, 3).map((c) => (
                             <span key={c._id} className="size-[7px] rounded-full" style={{ background: STATUS[c.status].color }} />
@@ -360,7 +392,7 @@ function CalendarView() {
               ))}
               {dayItems.length === 0 && dayBriefs.length === 0 && <p className="text-[15px] text-texto-2">Nada programado neste dia.</p>}
               {dayItems.map((c, i) => (
-                <PieceRow key={c._id} item={c} tone={i} base={base} admin={admin} onMove={moveTo} />
+                <PieceRow key={c._id} item={c} tone={i} base={base} admin={admin} onMove={moveTo} bind={touch.bind} dragging={touch.drag?.id === c._id} />
               ))}
               <span className="mt-1 flex flex-wrap gap-x-5">
                 <Link href={`${base}/briefing/novo?data=${selected}`} className="min-h-11 content-center text-[15px] font-semibold text-rosa-forte">

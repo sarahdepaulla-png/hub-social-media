@@ -61,6 +61,27 @@ function PostRow({ p, base, color }: { p: Piece; base: string; color: string }) 
             </p>
           </details>
         )}
+        {p.attachments.length > 0 && (
+          <span className="flex flex-wrap gap-2">
+            {p.attachments.map((a) =>
+              a.url ? (
+                <a
+                  key={a.id}
+                  href={a.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  download={a.name}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full bg-vinho px-4 text-sm font-bold text-white hover:bg-vinho-escuro"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                    <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" />
+                  </svg>
+                  Baixar {a.type.includes("pdf") && /direcional/i.test(a.name) ? "o direcional" : a.name}
+                </a>
+              ) : null,
+            )}
+          </span>
+        )}
       </div>
       <Link href={`${base}/c/${p._id}`} aria-label={`Abrir ${p.title}`} className="hidden md:block">
         <Thumb p={p} />

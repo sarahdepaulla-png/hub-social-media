@@ -113,6 +113,7 @@ export const get = query({
         externalUrl: content.externalUrl ?? null,
         coverUrl: content.coverId ? await ctx.storage.getUrl(content.coverId) : (content.coverUrl ?? null),
         coverSource: content.coverSource ?? null,
+        attachments: await attachmentList(ctx, content),
         deletedAt: content.deletedAt ?? null,
         // Gestão interna: só a admin vê.
         dueDate: content.dueDate ?? null,
@@ -612,3 +613,41 @@ async function purge(ctx: MutationCtx, content: Doc<"contents">) {
   if (content.importKey) await ctx.db.insert("importTombstones", { key: content.importKey });
   await ctx.db.delete(contentId);
 }
+
+/** Materiais da peça com o link de download. */
+export async function attachmentList(ctx: QueryCtx, content: Doc<"contents">) {
+  return Promise.all(
+    (content.attachments ?? []).map(async (a) => ({ id: a.id, name: a.name, type: a.type, size: a.size ?? null, at: a.at, url: await ctx.storage.getUrl(a.id) })),
+  );
+}
+
+/** Anexa materiais para a cliente baixar (direcional, roteiro, referência). */
+export const addAttachments = mutation({
+  args: {
+    contentId: v.id("contents"),
+    files: v.array(v.object({ id: v.id("_storage"), name: v.string(), type: v.string(), size: v.optional(v.number()) })),
+  },
+  handler: async (ctx, { contentId, files }) => {
+    const { viewer, content } = await requireContentEditor(ctx, contentId);
+    const now = Date.now();
+    const list = [...(content.attachments ?? []), ...files.slice(0, 20).map((f) => ({ ...f, name: f.name.slice(0, 160), at: now }))];
+    await ctx.db.patch(contentId, { attachments: list.slice(-30) });
+    await logActivity(ctx, {
+      clientId: content.clientId,
+      contentId,
+      userId: viewer._id,
+      kind: "midia",
+      summary: files.length === 1 ? `Anexou ${files[0].name.slice(0, 80)}` : `Anexou ${files.length} materiais`,
+    });
+  },
+});
+
+/** Tira um material da peça. */
+export const removeAttachment = mutation({
+  args: { contentId: v.id("contents"), id: v.id("_storage") },
+  handler: async (ctx, { contentId, id }) => {
+    const { content } = await requireContentEditor(ctx, contentId);
+    await ctx.db.patch(contentId, { attachments: (content.attachments ?? []).filter((a) => a.id !== id) });
+    await ctx.storage.delete(id).catch(() => undefined);
+  },
+});

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Attachments } from "@/components/content/Attachments";
 import { useParams, useRouter } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
 import { useCallback, useState } from "react";
@@ -131,6 +132,8 @@ export default function ConteudoPage() {
               </dl>
             )}
           </header>
+
+          {!content.deletedAt && <Attachments contentId={content._id} items={content.attachments} canEdit={viewer.canEdit} />}
 
           {decision && (
             <div className="flex flex-col gap-1 border-l-[3px] pl-3 text-sm" style={{ borderColor: decision.type === "ajuste" ? "var(--color-st-ajuste)" : "var(--color-rosa-forte)" }}>

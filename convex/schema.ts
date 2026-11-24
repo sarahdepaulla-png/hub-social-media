@@ -129,6 +129,10 @@ export default defineSchema({
     owner: v.optional(v.string()),
     dueDate: v.optional(v.string()), // AAAA-MM-DD
     importKey: v.optional(v.string()), // peças criadas pela fila de conteúdo (pasta conteudo/)
+    // Materiais para a cliente baixar (ex.: direcional de gravação em PDF).
+    attachments: v.optional(
+      v.array(v.object({ id: v.id("_storage"), name: v.string(), type: v.string(), size: v.optional(v.number()), at: v.number() })),
+    ),
     deletedAt: v.optional(v.number()), // na lixeira desde; some de vez 15 dias depois
   })
     .index("by_deleted", ["deletedAt"])

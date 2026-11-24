@@ -1273,3 +1273,18 @@ describe("recado do estúdio no Hub", () => {
     await t.finishAllScheduledFunctions(vi.runAllTimers).catch(() => undefined);
   });
 });
+
+describe("materiais para baixar na peça", () => {
+  test("admin anexa, cliente vê e baixa, cliente sem edição não anexa", async () => {
+    const { t, as, admin, liliUser, waiting } = await setup();
+    const contentId = waiting[0];
+    const id = await t.run((ctx) => ctx.storage.store(new Blob(["%PDF"], { type: "application/pdf" })));
+    await as(admin).mutation(api.contents.addAttachments, { contentId, files: [{ id, name: "Direcional.pdf", type: "application/pdf", size: 4 }] });
+    const seen = await as(liliUser).query(api.contents.get, { contentId });
+    expect(seen.content.attachments[0].name).toBe("Direcional.pdf");
+    expect(seen.content.attachments[0].url).toBeTruthy();
+    await expect(as(liliUser).mutation(api.contents.addAttachments, { contentId, files: [{ id, name: "x.pdf", type: "application/pdf" }] })).rejects.toThrow();
+    await as(admin).mutation(api.contents.removeAttachment, { contentId, id });
+    expect((await as(admin).query(api.contents.get, { contentId })).content.attachments).toHaveLength(0);
+  });
+});

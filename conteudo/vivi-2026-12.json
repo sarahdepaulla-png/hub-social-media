@@ -1,0 +1,68 @@
+[
+  {
+    "key": "vivi-2026-12-tambem-sou",
+    "client": "vivi",
+    "date": "2026-12-09",
+    "platform": "instagram",
+    "format": "reels",
+    "title": "Eu sou fisioterapeuta, mas também sou...",
+    "objective": "Humanização",
+    "pillar": "Por trás do jaleco",
+    "status": "ideia"
+  },
+  {
+    "key": "vivi-2026-12-cafezinho",
+    "client": "vivi",
+    "date": "2026-12-11",
+    "platform": "instagram",
+    "format": "carrossel",
+    "title": "Aceita um cafezinho com a Vivi?",
+    "objective": "Conexão e aconselhamento",
+    "pillar": "Corpo comunica",
+    "status": "ideia"
+  },
+  {
+    "key": "vivi-2026-12-coisas-simples-dtm",
+    "client": "vivi",
+    "date": "2026-12-16",
+    "platform": "instagram",
+    "format": "carrossel",
+    "title": "Coisas simples que podem deixar de ser simples quando você tem DTM",
+    "objective": "Educação",
+    "pillar": "Corpo comunica",
+    "status": "ideia"
+  },
+  {
+    "key": "vivi-2026-12-nao-e-so-acupuntura",
+    "client": "vivi",
+    "date": "2026-12-18",
+    "platform": "instagram",
+    "format": "reels",
+    "title": "Não é só acupuntura. Também é... (pauta em validação)",
+    "objective": "Percepção de valor",
+    "pillar": "Caminho de cuidado",
+    "status": "ideia"
+  },
+  {
+    "key": "vivi-2026-12-quanto-custa",
+    "client": "vivi",
+    "date": "2026-12-23",
+    "platform": "instagram",
+    "format": "reels",
+    "title": "Quanto custa uma sessão comigo?",
+    "objective": "Posicionamento",
+    "pillar": "Caminho de cuidado",
+    "status": "ideia"
+  },
+  {
+    "key": "vivi-2026-12-retrospectiva",
+    "client": "vivi",
+    "date": "2026-12-30",
+    "platform": "instagram",
+    "format": "reels",
+    "title": "Retrospectiva 2026",
+    "objective": "Marca pessoal",
+    "pillar": "Por trás do jaleco",
+    "status": "ideia"
+  }
+]

@@ -1,0 +1,129 @@
+{
+  "key": "vivi-2026-12",
+  "client": "vivi",
+  "month": "2026-12",
+  "theme": "Conhecer a Vivi por trás da profissional.",
+  "concept": "Depois de um novembro dedicado à compreensão da dor e às possibilidades de cuidado, dezembro aproxima o público da pessoa por trás da profissional. A proposta junta tendências, aconselhamento, educação sobre ATM e DTM, percepção de valor e uma retrospectiva pessoal e profissional.\n\nFio condutor: conhecer a Vivi, conversar com ela, entender situações do dia a dia, reconhecer o significado do trabalho dela e celebrar o ano vivido. Cada post também precisa funcionar sozinho.\n\nSão 6 posts no feed (4 Reels e 2 carrosséis). Natal não entra nas entregas. Cirurgia ortognática fica de fora para não repetir.",
+  "mood": "espontâneo, próximo, leve e com personalidade",
+  "palette": [
+    "#2A211D",
+    "#4A3A30",
+    "#8A6446",
+    "#C9A47E",
+    "#F0E6D8"
+  ],
+  "moodPhrases": [
+    "Eu sou fisioterapeuta, mas também sou...",
+    "Aceita um cafezinho?",
+    "As muitas versões de mim que viveram 2026"
+  ],
+  "goals": [
+    {
+      "title": "Aproximar o público da pessoa por trás da profissional",
+      "how": "Trends de apresentação, cafezinho e retrospectiva."
+    },
+    {
+      "title": "Aprofundar ATM e DTM com situações do dia a dia",
+      "how": "Conselhos do cafezinho e carrossel educativo sobre DTM."
+    },
+    {
+      "title": "Mostrar o valor do atendimento",
+      "how": "O que o cuidado significa e o que existe por trás de uma sessão, sem divulgar preço."
+    }
+  ],
+  "phases": [
+    {
+      "name": "Conhecer",
+      "start": "2026-12-09",
+      "end": "2026-12-11",
+      "intent": "Apresentar a Vivi e convidar o público para uma conversa no cafezinho."
+    },
+    {
+      "name": "Compreender",
+      "start": "2026-12-16",
+      "end": "2026-12-23",
+      "intent": "Dos conselhos do cafezinho para a DTM no dia a dia e para o valor do cuidado."
+    },
+    {
+      "name": "Celebrar",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "intent": "Fechar o ano mostrando as versões da Vivi em momentos reais de 2026."
+    }
+  ],
+  "needs": [
+    {
+      "text": "Aprovar as ideias do mês (a produção entra em pausa a partir de 12/12)",
+      "due": "Até 04/12"
+    },
+    {
+      "text": "Um ou dois vídeos verticais espontâneos na clínica, em aula ou na rotina",
+      "due": "Até 07/12"
+    },
+    {
+      "text": "Lista de características, gostos e hobbies para a trend",
+      "due": "Até 07/12"
+    },
+    {
+      "text": "Uma foto tomando café",
+      "due": "Até 07/12"
+    },
+    {
+      "text": "Validar as orientações sobre ATM e DTM e decidir sobre a pauta de acupuntura (18/12)",
+      "due": "Até 07/12"
+    },
+    {
+      "text": "Vídeos de atendimento e, se houver, relatos reais com autorização",
+      "due": "Até 07/12"
+    },
+    {
+      "text": "Fotos e vídeos dos momentos mais marcantes de 2026",
+      "due": "Até 07/12"
+    },
+    {
+      "text": "Aprovação final de todas as peças",
+      "due": "Até 10/12"
+    }
+  ],
+  "pieces": [
+    {
+      "key": "vivi-2026-12-tambem-sou",
+      "hook": "Eu sou fisioterapeuta, mas também sou...",
+      "essential": true,
+      "about": "A Vivi além da profissão: na tela, \"Eu sou fisioterapeuta, mas também sou...\" e palavras pipocam ao redor dela no ritmo da trend, misturando papéis, gostos e hobbies reais.",
+      "note": "Reels • Humanização • Complexidade baixa\n\nObjetivo: apresentar a Vivi de forma espontânea, mostrando suas diferentes versões para além da profissão.\n\nConceito e execução: vídeo único ou trecho de acervo dela na clínica, dando aula ou em outra atividade do dia a dia. Na tela começa \"Eu sou fisioterapeuta, mas também sou...\" e, na sequência, palavras pipocam ao redor dela no ritmo do áudio da trend. Misturar papéis, características pessoais, hobbies e gostos reais. Não é vídeo falado nem apresentação de currículo.\n\nDireção criativa: texto em movimento, edição rápida e leve, sem exigir cenas novas ou gravação elaborada.\n\nMateriais da Vivi: vídeo vertical espontâneo e lista de características que ela reconheça como dela. Exemplos profissionais: professora e acupunturista; as demais palavras a confirmar.\n\nPara aprovação: validar as palavras e o vídeo de base."
+    },
+    {
+      "key": "vivi-2026-12-cafezinho",
+      "hook": "Aceita um cafezinho com a Vivi?",
+      "essential": true,
+      "about": "Um cafezinho com a Vivi: capa com foto dela tomando café e, em cada xícara, um conselho do dia a dia que introduz ATM e DTM sem virar aula.",
+      "note": "Carrossel • Conexão e aconselhamento • Complexidade média\n\nObjetivo: criar proximidade e introduzir, de forma indireta, o tema de ATM e DTM com conselhos úteis para o dia a dia.\n\nConceito e execução: capa com foto da Vivi tomando café. Nos cards seguintes, uma xícara vista de cima com um conselho por vez. Sugestões:\n• \"Perceba se você costuma apertar os dentes enquanto está concentrado.\"\n• \"Acordar frequentemente com a mandíbula cansada merece atenção.\"\n• \"Você não precisa esperar a dor atrapalhar suas refeições para procurar ajuda.\"\n• \"Um estalo isolado nem sempre significa que há um problema.\"\nFechar com um convite para observar a própria rotina, sem transformar o post em aula ou diagnóstico.\n\nDireção criativa: referência @thaisgisse (fotografia pessoal, xícaras, fundos estampados, tipografia expressiva e frases curtas), adaptada à identidade da Vivi, sem copiar as artes.\n\nMateriais da Vivi: foto tomando café e validação dos conselhos.\n\nPara aprovação: abordagem, foto e orientações clínicas."
+    },
+    {
+      "key": "vivi-2026-12-coisas-simples-dtm",
+      "hook": "Coisas simples que podem deixar de ser simples quando você tem DTM",
+      "about": "Morder um sanduíche, bocejar, conversar muito tempo, dar uma gargalhada: situações do dia a dia que a DTM pode afetar, terminando com o convite para a avaliação.",
+      "note": "Carrossel • Educação • Complexidade média a alta\n\nObjetivo: aprofundar ATM e DTM sem repetir conceitos introdutórios já publicados.\n\nConceito e execução: ações do dia a dia que podem ser afetadas pela DTM: morder um sanduíche, bocejar, conversar por muito tempo e dar uma gargalhada. Cada card mostra uma situação com texto curto, ligando a possíveis sintomas ou limitações. Fechar reforçando que sintomas recorrentes merecem avaliação, sem levar ao autodiagnóstico.\n\nDireção criativa: imagens conceituais e fotográficas geradas por IA, com detalhes do rosto, da mandíbula e do corpo em movimento. Referência @jadercolombinosocialmedia: imagem como elemento central, texto direto e linguagem educativa. Revisar qualquer representação anatômica.\n\nMateriais da Vivi: validação clínica dos exemplos e das imagens. Não precisa gravar.\n\nPara aprovação: recorte educativo e conferir se não repete conteúdo já publicado."
+    },
+    {
+      "key": "vivi-2026-12-nao-e-so-acupuntura",
+      "hook": "Não é só acupuntura. Também é...",
+      "about": "PAUTA EM VALIDAÇÃO. O que o cuidado pode significar na rotina dos pacientes, com vídeo de atendimento e frases curtas, sem prometer resultado. Se não fizer sentido voltar à acupuntura, vira \"Não é só uma sessão de fisioterapia. Também é...\".",
+      "note": "Reels • Percepção de valor • PAUTA EM VALIDAÇÃO • Complexidade baixa, se houver acervo\n\nObjetivo: mostrar o significado de possíveis conquistas na rotina dos pacientes, sem repetir as explicações de novembro sobre indicações e limites da acupuntura.\n\nConceito e execução: vídeo de acervo da Vivi atendendo. Por cima, o gancho e frases curtas em sequência, como \"Consegui passar o dia inteiro sem sentir dor\" ou \"Consegui dormir melhor\", somente se forem experiências reais, autorizadas e contextualizadas. Alternativa sem depoimentos: mostrar objetivos individuais de cuidado, sem prometer resultados.\n\nDireção criativa: edição simples, frases legíveis e ritmo de trend. O foco é a experiência humana, não uma demonstração técnica.\n\nMateriais da Vivi: confirmar se quer voltar a falar de acupuntura; vídeo de atendimento e relatos reais autorizados, se houver.\n\nPara aprovação: validar a pauta antes de produzir. Se não fizer sentido, trocar por \"Não é só uma sessão de fisioterapia. Também é...\", com a mesma estrutura."
+    },
+    {
+      "key": "vivi-2026-12-quanto-custa",
+      "hook": "Quanto custa uma sessão comigo?",
+      "about": "A pergunta \"Quanto custa uma sessão comigo?\" e, na tela, o que existe por trás do atendimento: escuta, avaliação, raciocínio clínico e acompanhamento. Sem divulgar preço.",
+      "note": "Reels • Posicionamento • Complexidade baixa\n\nObjetivo: trabalhar a percepção de valor do atendimento sem virar divulgação de preço.\n\nConceito e execução: abre com \"Quanto custa uma sessão comigo?\" e respostas curtas vão surgindo na tela, na dinâmica da referência. Explorar o que compõe uma sessão: tempo de escuta, avaliação, raciocínio clínico e acompanhamento. Exemplos:\n• \"Um cuidado pensado para a sua realidade.\"\n• \"Tempo para entender o que você precisa.\"\n• \"Um plano de cuidado, não uma receita pronta.\"\n\nDireção criativa: vídeo espontâneo da Vivi ou acervo clínico, com textos em sequência. Manter a provocação do formato original, sem comparar preço com anti-inflamatório nem sugerir troca de medicamentos.\n\nMateriais da Vivi: vídeo de base e validação da abordagem. Não precisa divulgar preço.\n\nPara aprovação: validar o texto, principalmente o gancho e as respostas."
+    },
+    {
+      "key": "vivi-2026-12-retrospectiva",
+      "hook": "As muitas versões de mim que viveram 2026",
+      "essential": true,
+      "about": "Fechamento do ano: fotos e vídeos reais de 2026 (aulas, palestras, atendimentos, conquistas e momentos pessoais), retomando as versões da Vivi do primeiro Reels.",
+      "note": "Reels • Marca pessoal • Complexidade média\n\nObjetivo: encerrar o ano com uma retrospectiva leve, pessoal e profissional, retomando as diferentes versões da Vivi.\n\nConceito e execução: montagem de fotos e vídeos reais de 2026: aulas, palestras, atendimentos, momentos divertidos, conquistas e experiências pessoais. A abertura pode ser \"As muitas versões de mim que viveram 2026\", ligando ao primeiro Reels do mês. Evitar que vire currículo ou mensagem genérica.\n\nDireção criativa: edição dinâmica, música adequada, recortes de acervo e legendas curtas. Priorizar espontaneidade e personalidade.\n\nMateriais da Vivi: seleção de registros pessoais e profissionais, os principais momentos do ano e autorização de uso de imagem de terceiros, quando precisar.\n\nPara aprovação: seleção de registros, texto de abertura e tom."
+    }
+  ]
+}

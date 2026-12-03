@@ -329,6 +329,7 @@ function ClientCard({ client, mailReady }: { client: Client; mailReady: boolean 
         secondaryColor: secondary || undefined,
         whatsapp: String(d.get("whatsapp") ?? ""),
         notifyApproval: d.get("notifyApproval") === "on",
+        weeklyDigest: d.get("weeklyDigest") === "on",
         active: d.get("active") === "on",
       });
       setState("saved");
@@ -383,6 +384,10 @@ function ClientCard({ client, mailReady }: { client: Client; mailReady: boolean 
             <label className="flex items-center gap-2.5 text-sm">
               <input type="checkbox" name="notifyApproval" defaultChecked={client.notifyApproval} className="size-[18px] accent-rosa-forte" />
               Avisar por e-mail quando houver conteúdo para aprovar
+            </label>
+            <label className="flex items-center gap-2.5 text-sm">
+              <input type="checkbox" name="weeklyDigest" defaultChecked={client.weeklyDigest} className="size-[18px] accent-rosa-forte" />
+              Mandar o resumo da semana por e-mail toda segunda
             </label>
             <div className="flex flex-wrap gap-4">
               <ColorField name="accent" label="Cor de destaque" value={accent} onChange={(v) => { setAccent(v); setState("idle"); }} />

@@ -10,6 +10,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { exportJWK, exportPKCS8, generateKeyPair } from "jose";
+import webpush from "web-push";
 
 const log = (msg) => console.log(`\n[hub] ${msg}`);
 
@@ -59,6 +60,13 @@ if (!getEnv("JWT_PRIVATE_KEY") || !getEnv("JWKS")) {
   const jwks = JSON.stringify({ keys: [{ use: "sig", ...(await exportJWK(keys.publicKey)) }] });
   setEnv("JWT_PRIVATE_KEY", privateKey);
   setEnv("JWKS", jwks);
+}
+
+if (!getEnv("VAPID_PUBLIC_KEY") || !getEnv("VAPID_PRIVATE_KEY")) {
+  log("Criando as chaves das notificações no celular");
+  const vapid = webpush.generateVAPIDKeys();
+  setEnv("VAPID_PUBLIC_KEY", vapid.publicKey);
+  setEnv("VAPID_PRIVATE_KEY", vapid.privateKey);
 }
 
 const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;

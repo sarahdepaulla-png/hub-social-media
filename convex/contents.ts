@@ -7,6 +7,7 @@ import { queueApprovalNotice } from "./lib/notify";
 import { canEditContent, requireAdmin, requireClientBySlug, requireContentAccess, requireContentEditor } from "./lib/access";
 import { displayName, logActivity } from "./lib/log";
 import { saveRevision } from "./lib/revisions";
+import { clip, schedulePush } from "./lib/push";
 import { TRASH_MS, UNDO_WINDOW_MS, alive, toCard } from "./lib/content";
 import { internalMutation } from "./_generated/server";
 import { decisionType, format, platform, status } from "./schema";
@@ -96,6 +97,8 @@ export const get = query({
         slug: client.slug,
         name: client.name,
         accentColor: client.accentColor,
+        instagram: client.instagram ?? null,
+        photoUrl: client.photoId ? await ctx.storage.getUrl(client.photoId) : null,
         whatsapp: viewer.role === "admin" ? (client.whatsapp ?? null) : null,
       },
       // Último aviso de aprovação desta peça (só a admin vê).
@@ -151,9 +154,13 @@ export const get = query({
         userName: displayName(decisionUser),
         isMine: lastDecision.userId === viewer._id,
       },
-      comments: comments.map((c) => {
+      comments: await Promise.all(comments.map(async (c) => {
         const author = authors.get(c.authorId) ?? null;
         return {
+          pinX: c.pinX ?? null,
+          pinY: c.pinY ?? null,
+          audioUrl: c.audioId ? await ctx.storage.getUrl(c.audioId) : null,
+          audioSecs: c.audioSecs ?? null,
           _id: c._id,
           parentId: c.parentId ?? null,
           body: c.body,
@@ -163,9 +170,48 @@ export const get = query({
           author: { name: displayName(author), role: author?.role ?? "cliente" },
           isMine: c.authorId === viewer._id,
         };
-      }),
+      })),
       queue: { remaining: queue.length, nextId: queue[0]?._id ?? null },
     };
+  },
+});
+
+/** Antes e depois: imagens da versão anterior e da atual, card a card. */
+export const compare = query({
+  args: { contentId: v.id("contents") },
+  handler: async (ctx, { contentId }) => {
+    const { content } = await requireContentAccess(ctx, contentId);
+    const all = await ctx.db
+      .query("media")
+      .withIndex("by_content_version", (q) => q.eq("contentId", contentId))
+      .collect();
+    const previous = Math.max(-1, ...all.filter((m) => m.version < content.version).map((m) => m.version));
+    if (previous < 0) return null;
+    const pick = async (version: number) =>
+      Promise.all(
+        all
+          .filter((m) => m.version === version)
+          .sort((a, b) => a.order - b.order)
+          .map(async (m) => ({
+            kind: m.kind,
+            storageId: m.storageId ?? null,
+            url: m.storageId ? await ctx.storage.getUrl(m.storageId) : (m.url ?? null),
+          })),
+      );
+    const before = await pick(previous);
+    const after = await pick(content.version);
+    const cards = [];
+    for (let i = 0; i < Math.max(before.length, after.length); i++) {
+      const b = before[i];
+      const a = after[i];
+      cards.push({
+        number: i + 1,
+        before: b && b.kind === "imagem" ? b.url : null,
+        after: a && a.kind === "imagem" ? a.url : null,
+        changed: !b || !a || b.storageId !== a.storageId || b.url !== a.url,
+      });
+    }
+    return { beforeVersion: previous, afterVersion: content.version, cards };
   },
 });
 
@@ -234,6 +280,16 @@ export const decide = mutation({
       before: content.status,
       after: next,
     });
+    if (viewer.role === "cliente") {
+      const client = await ctx.db.get(content.clientId);
+      await schedulePush(ctx, {
+        admins: true,
+        title: `${client?.name ?? "Cliente"}: ${DECISION_LABEL[type].toLowerCase()}`,
+        body: text ? `${content.title}: "${clip(text, 70)}"` : content.title,
+        url: `/w/${client?.slug}/c/${contentId}`,
+        tag: `peca-${contentId}`,
+      });
+    }
     return { decisionId };
   },
 });

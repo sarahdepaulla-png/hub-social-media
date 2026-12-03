@@ -1,5 +1,7 @@
 "use client";
 
+import { AgendaSync } from "@/components/AgendaSync";
+
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
@@ -511,6 +513,9 @@ function CalendarView() {
           )}
         </>
       )}
+      <div className="px-2 pt-2 md:px-0">
+        <AgendaSync slug={ws.slug} />
+      </div>
     </main>
   );
 }

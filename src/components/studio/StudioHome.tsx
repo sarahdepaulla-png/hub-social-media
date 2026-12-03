@@ -1,5 +1,7 @@
 "use client";
 
+import { PushPrompt } from "@/components/PushPrompt";
+
 import Link from "next/link";
 import { useMutation } from "convex/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -527,6 +529,7 @@ export function StudioHome({ home, clients, inbox, greeting, time, today }: { ho
             <ActionIcon name="datas" /> Biblioteca de datas
           </Link>
         </nav>
+        <PushPrompt who="estudio" />
 
         <section aria-label="Números" className="grid grid-cols-3 border-y border-linha md:grid-cols-6">
           {tiles.map((t, i) => (

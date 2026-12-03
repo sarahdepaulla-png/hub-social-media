@@ -124,6 +124,7 @@ export const listAdmin = query({
         clientCanEdit: c.clientCanEdit === true,
         whatsapp: c.whatsapp ?? null,
         notifyApproval: c.notifyApproval !== false,
+        weeklyDigest: c.weeklyDigest !== false,
         niches: c.niches,
         accentColor: c.accentColor,
         secondaryColor: c.secondaryColor ?? null,
@@ -155,6 +156,7 @@ const clientFields = {
   secondaryColor: v.optional(v.string()),
   whatsapp: v.optional(v.string()),
   notifyApproval: v.optional(v.boolean()),
+  weeklyDigest: v.optional(v.boolean()),
 };
 
 /** WhatsApp só com números; número brasileiro sem DDI ganha o 55. */
@@ -210,6 +212,7 @@ export const update = mutation({
       secondaryColor: args.secondaryColor || undefined,
       whatsapp: cleanPhone(args.whatsapp),
       ...(args.notifyApproval === undefined ? {} : { notifyApproval: args.notifyApproval }),
+      ...(args.weeklyDigest === undefined ? {} : { weeklyDigest: args.weeklyDigest }),
       ...(args.active === undefined ? {} : { active: args.active }),
     });
   },

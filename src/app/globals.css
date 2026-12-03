@@ -83,3 +83,8 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+@keyframes story-barra {
+  from { width: 0%; }
+  to { width: 100%; }
+}

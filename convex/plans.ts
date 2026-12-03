@@ -477,6 +477,9 @@ export const apply = internalMutation({
     plan: v.object({
       key: v.string(),
       force: v.optional(v.boolean()),
+      // Troca de propósito os textos do plano (tema, conceito, objetivos, fases) uma única vez por chave,
+      // sem mexer no status, nas peças nem reenviar e-mail.
+      textRefresh: v.optional(v.string()),
       client: v.string(),
       month: v.string(),
       theme: v.string(),
@@ -504,6 +507,22 @@ export const apply = internalMutation({
     if (!client) return `${it.key}: cliente "${it.client}" não existe, pulei`;
     const existing = await findPlan(ctx, client._id, it.month);
     if (existing && existing.importKey !== it.key) return `${it.key}: já existe um plano feito na tela, não mexi`;
+    if (existing && it.textRefresh) {
+      const done = await ctx.db.query("importTombstones").withIndex("by_key", (q) => q.eq("key", it.textRefresh!)).first();
+      if (!done) {
+        await ctx.db.patch(existing._id, {
+          theme: it.theme,
+          concept: it.concept,
+          mood: it.mood,
+          moodPhrases: it.moodPhrases ?? existing.moodPhrases,
+          goals: it.goals ?? existing.goals,
+          phases: it.phases ?? existing.phases,
+          updatedAt: Date.now(),
+        });
+        await ctx.db.insert("importTombstones", { key: it.textRefresh });
+        return `${it.key}: textos do plano atualizados (${it.textRefresh})`;
+      }
+    }
     // Regra: a fila só cria. Depois que o plano existe, quem manda é o Hub (só com "force": true a fila mexe).
     if (existing && !it.force) return `${it.key}: já existe, o Hub manda, não mexi`;
 

@@ -2,8 +2,8 @@
   "key": "vivi-2026-12",
   "client": "vivi",
   "month": "2026-12",
-  "theme": "Conhecer a Vivi por trás da profissional.",
-  "concept": "Depois de um novembro dedicado à compreensão da dor e às possibilidades de cuidado, dezembro aproxima o público da pessoa por trás da profissional. A proposta junta tendências, aconselhamento, educação sobre ATM e DTM, percepção de valor e uma retrospectiva pessoal e profissional.\n\nFio condutor: conhecer a Vivi, conversar com ela, entender situações do dia a dia, reconhecer o significado do trabalho dela e celebrar o ano vivido. Cada post também precisa funcionar sozinho.\n\nSão 6 posts no feed (4 Reels e 2 carrosséis). Natal não entra nas entregas. Cirurgia ortognática fica de fora para não repetir.",
+  "theme": "Mais da Vivi, em equilíbrio com o conteúdo técnico.",
+  "concept": "Em outubro e novembro, o perfil falou bastante de dor, sono, acupuntura e cuidado. Em dezembro, a ideia é equilibrar: seguir com conteúdo técnico, agora sobre ATM e DTM, e trazer mais da Vivi para o centro, com os gostos, os objetivos e as outras versões dela além do consultório.\n\nUm dos posts fala só dela. Os outros misturam a Vivi com o conteúdo: o cafezinho traz conselhos sobre a mandíbula, a DTM aparece em situações do dia a dia e o valor do atendimento é mostrado pelo olhar dela. Cada post também precisa funcionar sozinho.\n\nSão 6 posts no feed (4 Reels e 2 carrosséis). Natal não entra nas entregas. Cirurgia ortognática fica de fora para não repetir.",
   "mood": "espontâneo, próximo, leve e com personalidade",
   "palette": [
     "#2A211D",
@@ -19,8 +19,8 @@
   ],
   "goals": [
     {
-      "title": "Aproximar o público da pessoa por trás da profissional",
-      "how": "Trends de apresentação, cafezinho e retrospectiva."
+      "title": "Equilibrar o perfil: mais da Vivi junto com o conteúdo técnico",
+      "how": "A trend \"também sou\", o cafezinho e a retrospectiva trazem os gostos, objetivos e outras versões dela."
     },
     {
       "title": "Aprofundar ATM e DTM com situações do dia a dia",
@@ -33,10 +33,10 @@
   ],
   "phases": [
     {
-      "name": "Conhecer",
+      "name": "Aproximar",
       "start": "2026-12-09",
       "end": "2026-12-11",
-      "intent": "Apresentar a Vivi e convidar o público para uma conversa no cafezinho."
+      "intent": "Trazer mais da Vivi além da profissional e abrir a conversa no cafezinho."
     },
     {
       "name": "Compreender",
@@ -125,5 +125,6 @@
       "about": "Fechamento do ano: fotos e vídeos reais de 2026 (aulas, palestras, atendimentos, conquistas e momentos pessoais), retomando as versões da Vivi do primeiro Reels.",
       "note": "Reels • Marca pessoal • Complexidade média\n\nObjetivo: encerrar o ano com uma retrospectiva leve, pessoal e profissional, retomando as diferentes versões da Vivi.\n\nConceito e execução: montagem de fotos e vídeos reais de 2026: aulas, palestras, atendimentos, momentos divertidos, conquistas e experiências pessoais. A abertura pode ser \"As muitas versões de mim que viveram 2026\", ligando ao primeiro Reels do mês. Evitar que vire currículo ou mensagem genérica.\n\nDireção criativa: edição dinâmica, música adequada, recortes de acervo e legendas curtas. Priorizar espontaneidade e personalidade.\n\nMateriais da Vivi: seleção de registros pessoais e profissionais, os principais momentos do ano e autorização de uso de imagem de terceiros, quando precisar.\n\nPara aprovação: seleção de registros, texto de abertura e tom."
     }
-  ]
+  ],
+  "textRefresh": "vivi-2026-12-texto-equilibrio"
 }

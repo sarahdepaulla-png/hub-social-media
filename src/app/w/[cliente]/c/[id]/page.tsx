@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Attachments } from "@/components/content/Attachments";
+import { References } from "@/components/content/References";
 import { useParams, useRouter } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
 import { useCallback, useState } from "react";
@@ -133,6 +134,7 @@ export default function ConteudoPage() {
             )}
           </header>
 
+          {!content.deletedAt && <References contentId={content._id} items={content.references} canEdit={viewer.canEdit} />}
           {!content.deletedAt && <Attachments contentId={content._id} items={content.attachments} canEdit={viewer.canEdit} />}
 
           {decision && (

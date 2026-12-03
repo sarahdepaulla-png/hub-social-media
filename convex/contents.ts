@@ -1,3 +1,4 @@
+import { referenceList } from "./references";
 import { ConvexError, v } from "convex/values";
 import { mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -114,6 +115,7 @@ export const get = query({
         coverUrl: content.coverId ? await ctx.storage.getUrl(content.coverId) : (content.coverUrl ?? null),
         coverSource: content.coverSource ?? null,
         attachments: await attachmentList(ctx, content),
+        references: await referenceList(ctx, content),
         deletedAt: content.deletedAt ?? null,
         // Gestão interna: só a admin vê.
         dueDate: content.dueDate ?? null,

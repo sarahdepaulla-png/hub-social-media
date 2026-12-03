@@ -133,6 +133,18 @@ export default defineSchema({
     attachments: v.optional(
       v.array(v.object({ id: v.id("_storage"), name: v.string(), type: v.string(), size: v.optional(v.number()), at: v.number() })),
     ),
+    // Referências da peça (link de post do Instagram etc.) com a capa copiada.
+    references: v.optional(
+      v.array(
+        v.object({
+          id: v.string(),
+          url: v.string(),
+          coverId: v.optional(v.id("_storage")),
+          status: v.union(v.literal("buscando"), v.literal("ok"), v.literal("falhou")),
+          at: v.number(),
+        }),
+      ),
+    ),
     deletedAt: v.optional(v.number()), // na lixeira desde; some de vez 15 dias depois
   })
     .index("by_deleted", ["deletedAt"])

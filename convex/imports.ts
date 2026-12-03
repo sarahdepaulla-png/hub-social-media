@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { internalMutation, type MutationCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { format, platform } from "./schema";
+import { addReferenceLinks } from "./references";
 
 /**
  * Fila de conteúdo: cada arquivo em conteudo/*.json vira peças no Hub
@@ -32,6 +33,8 @@ const item = v.object({
   pillar: v.optional(v.string()),
   externalUrl: v.optional(v.string()),
   captions: v.optional(v.array(caption)),
+  // Links de referência (ex.: posts do Instagram). Só acrescenta os que faltam; a capa vem sozinha.
+  references: v.optional(v.array(v.string())),
   remove: v.optional(v.boolean()),
   // Só na criação: "ideia" para peças que ainda são só a ideia do plano do mês.
   status: v.optional(v.union(v.literal("ideia"), v.literal("producao"))),
@@ -111,6 +114,10 @@ export const apply = internalMutation({
           ...fields,
         });
         await log(client._id, contentId, "Criou o conteúdo pelo planejamento");
+        if (it.references?.length) {
+          const created = await ctx.db.get(contentId);
+          if (created) await addReferenceLinks(ctx, created, it.references);
+        }
         report.push(`${it.key}: criada`);
       } else if (LOCKED.includes(existing.status)) {
         report.push(`${it.key}: já decidida pela cliente, não alterei`);
@@ -133,6 +140,11 @@ export const apply = internalMutation({
           await ctx.db.patch(contentId, { status: "producao" });
           await log(client._id, contentId, "Entrou no calendário pelo planejamento");
           report.push(`${it.key}: foi para o calendário`);
+        }
+        if (it.references?.length) {
+          const fresh = await ctx.db.get(contentId);
+          const n = fresh ? await addReferenceLinks(ctx, fresh, it.references) : 0;
+          if (n) report.push(`${it.key}: ${n} referência(s) adicionada(s)`);
         }
         if (!it.force) continue; // legendas também são do Hub
       }

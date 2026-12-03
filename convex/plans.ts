@@ -1,4 +1,5 @@
 import { attachmentList } from "./contents";
+import { referenceList } from "./references";
 import { ConvexError, v } from "convex/values";
 import { internalMutation, internalQuery, mutation, query, type QueryCtx } from "./_generated/server";
 import { internal } from "./_generated/api";
@@ -123,6 +124,7 @@ export const get = query({
           note: n?.note ?? null,
           essential: n?.essential === true,
           attachments: await attachmentList(ctx, c),
+          references: await referenceList(ctx, c),
           // Combinado: o plano mostra só os posts do plano. Peça avulsa do mês ou já postada fica de fora.
           inPlan: notes.size > 0 ? notes.has(c._id) : c.status !== "publicado",
         };

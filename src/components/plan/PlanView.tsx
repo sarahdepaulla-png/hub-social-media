@@ -8,6 +8,7 @@ import { api } from "@convex/_generated/api";
 import { Asterisk, buttonClass } from "@/components/brand";
 import { errorText } from "@/components/content/DecisionSheet";
 import { Linkify } from "@/components/Linkify";
+import { RefCard } from "@/components/content/References";
 import { monthName, stamp } from "@/lib/dates";
 import { FORMAT } from "@/lib/labels";
 import { PHASE_COLORS, dayLabel, rangeLabel } from "./planLook";
@@ -60,6 +61,16 @@ function PostRow({ p, base, color }: { p: Piece; base: string; color: string }) 
               <Linkify text={p.note} />
             </p>
           </details>
+        )}
+        {p.references.length > 0 && (
+          <div className="flex flex-col gap-1.5 pt-1">
+            <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-texto-2">Referências</span>
+            <span className="flex flex-wrap gap-2.5">
+              {p.references.map((r) => (
+                <RefCard key={r.id} r={r} small />
+              ))}
+            </span>
+          </div>
         )}
         {p.attachments.length > 0 && (
           <span className="flex flex-wrap gap-2">

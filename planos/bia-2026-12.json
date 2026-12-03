@@ -1,0 +1,132 @@
+{
+  "key": "bia-2026-12",
+  "client": "bia",
+  "month": "2026-12",
+  "theme": "A experiência de ser atendida pela Bia.",
+  "concept": "Dezembro valoriza a experiência de ser atendida por você, aproveitando as festas de fim de ano, as confraternizações e a chegada do verão para estimular os agendamentos e fortalecer o relacionamento com as clientes.\n\nSão 7 conteúdos no feed, com desdobramentos nos Stories.",
+  "mood": "festivo, acolhedor e real",
+  "palette": [
+    "#3B2A26",
+    "#B8925A",
+    "#D8A7A0",
+    "#F5EDE6"
+  ],
+  "moodPhrases": [
+    "Agende seu horário.",
+    "Seu momento de autocuidado.",
+    "Salve antes de viajar!"
+  ],
+  "goals": [
+    {
+      "title": "Agendamentos para as festas",
+      "how": "Horários de dezembro, cílios mais pedidos e uma make para cada ocasião."
+    },
+    {
+      "title": "Mostrar a experiência do atendimento",
+      "how": "Um dia de atendimento e o POV da cliente no estúdio."
+    },
+    {
+      "title": "Fortalecer o relacionamento com as clientes",
+      "how": "Feedbacks reais e cuidados com os cílios nas férias."
+    }
+  ],
+  "phases": [
+    {
+      "name": "Agenda das festas",
+      "start": "2026-12-07",
+      "end": "2026-12-09",
+      "intent": "Horários de dezembro e os cílios que mais saem, para garantir o agendamento antes das festas.",
+      "stories": "Horários disponíveis de dezembro, conforme a agenda.\nResultados de maquiagens, cílios, penteados e sobrancelhas."
+    },
+    {
+      "name": "Experiência",
+      "start": "2026-12-10",
+      "end": "2026-12-18",
+      "intent": "A rotina do estúdio, uma make para cada ocasião e o atendimento pelo olhar da cliente.",
+      "stories": "Bastidores dos atendimentos.\nFeedbacks de clientes (semanal)."
+    },
+    {
+      "name": "Relacionamento e verão",
+      "start": "2026-12-19",
+      "end": "2026-12-31",
+      "intent": "Agradecer a confiança das clientes e cuidar dos cílios nas férias.",
+      "stories": "Feedbacks de clientes (semanal).\nMensagem de Natal (25/12).\nMensagem de Ano-Novo (31/12)."
+    }
+  ],
+  "needs": [
+    {
+      "text": "Prints dos feedbacks das clientes",
+      "due": "Até 06/12"
+    },
+    {
+      "text": "Fotos das extensões de cílios mais pedidas, com o nome das técnicas",
+      "due": "Até 06/12"
+    },
+    {
+      "text": "Fotos e vídeos de maquiagens e penteados",
+      "due": "Até 06/12"
+    },
+    {
+      "text": "Gravação de um dia de atendimento",
+      "due": "Até 06/12"
+    },
+    {
+      "text": "Gravação de um atendimento pelo olhar da cliente",
+      "due": "Até 06/12"
+    },
+    {
+      "text": "Horários livres da agenda de dezembro",
+      "due": "Até 06/12"
+    },
+    {
+      "text": "Aprovação final das peças (a produção pausa a partir de 12/12)",
+      "due": "Até 10/12"
+    }
+  ],
+  "pieces": [
+    {
+      "key": "bia-2026-12-pov-horarios-make",
+      "hook": "POV: horários de dezembro, edição maquiagem",
+      "about": "Reels dinâmico com as maquiagens feitas por você, aproveitando a procura por produções para festas e confraternizações.",
+      "note": "Reels • Conversão\n\nReels dinâmico com cenas de maquiagens realizadas pela Bia, aproveitando a procura por produções para festas e confraternizações.\n\nCTA: Agende seu horário.",
+      "essential": true
+    },
+    {
+      "key": "bia-2026-12-cilios-mais-saem",
+      "hook": "Os cílios que mais saem no studio",
+      "about": "As extensões de cílios mais pedidas pelas clientes, com fotos reais dos resultados e o nome de cada técnica.",
+      "note": "Carrossel • Desejo\n\nCarrossel apresentando as extensões de cílios mais pedidas pelas clientes, com fotos reais dos resultados e identificação de cada técnica.\n\nCTA: Qual combina mais com você?"
+    },
+    {
+      "key": "bia-2026-12-dia-de-atendimento",
+      "hook": "Um dia de atendimento comigo",
+      "about": "Minivlog da sua rotina: da preparação do estúdio aos atendimentos, com diferentes serviços e bastidores reais.",
+      "note": "Reels • Conexão\n\nMinivlog acompanhando a rotina da Bia, desde a preparação do estúdio até os atendimentos, mostrando diferentes serviços e bastidores reais.\n\nCTA: Vem passar um dia comigo!"
+    },
+    {
+      "key": "bia-2026-12-uma-make-uma-ocasiao",
+      "hook": "Uma make, uma ocasião",
+      "about": "Suas maquiagens ligadas a cada ocasião do fim de ano: confraternização, Natal, casamento, formatura e Réveillon. Pode incluir inspirações de penteado.",
+      "note": "Carrossel • Inspiração\n\nCarrossel relacionando maquiagens realizadas pela Bia a diferentes ocasiões: confraternização, Natal, casamento, formatura e Réveillon. Podemos incluir inspirações de penteados.\n\nCTA: Salve para o seu próximo evento."
+    },
+    {
+      "key": "bia-2026-12-pov-atendida",
+      "hook": "POV: você está sendo atendida por mim",
+      "about": "Vídeo pelo olhar da cliente: a chegada ao estúdio, o acolhimento, os detalhes do atendimento e o resultado final.",
+      "note": "Reels • Experiência\n\nVídeo na perspectiva da cliente, mostrando a chegada ao estúdio, o acolhimento, os detalhes do atendimento e o resultado final. Diferente do vlog, o foco é a experiência da cliente.\n\nCTA: Seu momento de autocuidado.",
+      "essential": true
+    },
+    {
+      "key": "bia-2026-12-feedbacks",
+      "hook": "Feedbacks das minhas clientes",
+      "about": "Depoimentos reais intercalados com fotos dos procedimentos, valorizando a confiança de cada cliente.",
+      "note": "Carrossel • Prova social\n\nCarrossel com depoimentos reais, intercalando mensagens recebidas e fotos dos procedimentos. Uma abordagem afetiva, valorizando a confiança de cada cliente.\n\nCTA: Obrigada por confiarem no meu trabalho. 🤍"
+    },
+    {
+      "key": "bia-2026-12-cilios-praia-piscina",
+      "hook": "Cuidados com os cílios na praia e na piscina",
+      "about": "Orientações práticas para cuidar das extensões nas férias: higienização, cuidados depois do mar ou da piscina e hábitos que ajudam na conservação.",
+      "note": "Carrossel • Educação e salvamentos\n\nCarrossel educativo com orientações práticas para higienização, cuidados após o contato com água salgada ou cloro e hábitos que ajudam na conservação das extensões durante as férias.\n\nCTA: Salve antes de viajar!"
+    }
+  ]
+}

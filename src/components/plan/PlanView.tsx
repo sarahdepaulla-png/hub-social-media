@@ -8,7 +8,7 @@ import { api } from "@convex/_generated/api";
 import { Asterisk, buttonClass } from "@/components/brand";
 import { errorText } from "@/components/content/DecisionSheet";
 import { Linkify } from "@/components/Linkify";
-import { RefCard } from "@/components/content/References";
+import { PlanRefs } from "@/components/content/References";
 import { monthName, stamp } from "@/lib/dates";
 import { FORMAT } from "@/lib/labels";
 import { PHASE_COLORS, dayLabel, rangeLabel } from "./planLook";
@@ -33,7 +33,7 @@ function Thumb({ p }: { p: Piece }) {
 }
 
 /** Uma linha por post: dia, formato, título e do que ele fala. */
-function PostRow({ p, base, color }: { p: Piece; base: string; color: string }) {
+function PostRow({ p, base, color, canEdit }: { p: Piece; base: string; color: string; canEdit: boolean }) {
   const d = new Date(`${p.date}T12:00:00Z`);
   return (
     <li className="grid grid-cols-[64px_minmax(0,1fr)] gap-4 rounded-[22px] bg-white p-4 md:grid-cols-[84px_minmax(0,1fr)_96px] md:items-start md:gap-6 md:p-5">
@@ -62,16 +62,7 @@ function PostRow({ p, base, color }: { p: Piece; base: string; color: string }) 
             </p>
           </details>
         )}
-        {p.references.length > 0 && (
-          <div className="flex flex-col gap-1.5 pt-1">
-            <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-texto-2">Referências</span>
-            <span className="flex flex-wrap gap-2.5">
-              {p.references.map((r) => (
-                <RefCard key={r.id} r={r} small />
-              ))}
-            </span>
-          </div>
-        )}
+        <PlanRefs contentId={p._id} items={p.references} canEdit={canEdit} />
         {p.attachments.length > 0 && (
           <span className="flex flex-wrap gap-2">
             {p.attachments.map((a) =>
@@ -206,7 +197,7 @@ export function PlanView({ data, plan, slug, month }: { data: Data; plan: Plan; 
               </div>
               <ol className="flex flex-col gap-2.5">
                 {g.list.map((p) => (
-                  <PostRow key={p._id} p={p} base={base} color={g.color} />
+                  <PostRow key={p._id} p={p} base={base} color={g.color} canEdit={data.isAdmin} />
                 ))}
               </ol>
             </div>

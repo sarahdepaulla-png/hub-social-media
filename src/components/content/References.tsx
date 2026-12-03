@@ -135,3 +135,91 @@ export function References({ contentId, items, canEdit }: { contentId: Id<"conte
     </section>
   );
 }
+
+/** Referências dentro do dia a dia do plano: a admin cola o link ali mesmo. */
+export function PlanRefs({ contentId, items, canEdit }: { contentId: Id<"contents">; items: RefItem[]; canEdit: boolean }) {
+  const add = useMutation(api.references.add);
+  const remove = useMutation(api.references.remove);
+  const [open, setOpen] = useState(false);
+  const [url, setUrl] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (items.length === 0 && !canEdit) return null;
+
+  const submit = async () => {
+    if (!url.trim()) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await add({ contentId, url });
+      setUrl("");
+      setOpen(false);
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-1.5 pt-1">
+      {items.length > 0 && (
+        <>
+          <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-texto-2">Referências</span>
+          <span className="flex flex-wrap gap-2.5">
+            {items.map((r) => (
+              <span key={r.id} className="relative">
+                <RefCard r={r} small />
+                {canEdit && (
+                  <button
+                    type="button"
+                    aria-label="Tirar referência"
+                    onClick={() => window.confirm("Tirar esta referência?") && void remove({ contentId, refId: r.id })}
+                    className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-sm font-bold text-st-ajuste-texto shadow ring-1 ring-linha"
+                  >
+                    ×
+                  </button>
+                )}
+              </span>
+            ))}
+          </span>
+        </>
+      )}
+      {canEdit &&
+        (open ? (
+          <form
+            className="flex flex-col gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void submit();
+            }}
+          >
+            <input
+              type="url"
+              inputMode="url"
+              autoFocus
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="Cole o link do post do Instagram"
+              aria-label="Link da referência"
+              className="min-h-11 rounded-xl border border-linha bg-creme px-3 text-[15px]"
+            />
+            <span className="flex gap-2">
+              <button type="submit" disabled={busy || !url.trim()} className="min-h-10 rounded-full bg-vinho px-4 text-sm font-bold text-white disabled:opacity-50">
+                {busy ? "Adicionando…" : "Adicionar"}
+              </button>
+              <button type="button" onClick={() => setOpen(false)} className="min-h-10 px-2 text-sm font-semibold text-texto-2">
+                Cancelar
+              </button>
+            </span>
+          </form>
+        ) : (
+          <button type="button" onClick={() => setOpen(true)} className="min-h-10 self-start text-sm font-semibold text-rosa-forte">
+            + Adicionar referência
+          </button>
+        ))}
+      {error && <p role="alert" className="text-sm font-semibold text-st-ajuste-texto">{error}</p>}
+    </div>
+  );
+}

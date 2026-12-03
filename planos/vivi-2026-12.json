@@ -2,9 +2,9 @@
   "key": "vivi-2026-12",
   "client": "vivi",
   "month": "2026-12",
-  "theme": "Mais da Vivi, em equilíbrio com o conteúdo técnico.",
-  "concept": "Em outubro e novembro, o perfil falou bastante de dor, sono, acupuntura e cuidado. Em dezembro, a ideia é equilibrar: seguir com conteúdo técnico, agora sobre ATM e DTM, e trazer mais da Vivi para o centro, com os gostos, os objetivos e as outras versões dela além do consultório.\n\nUm dos posts fala só dela. Os outros misturam a Vivi com o conteúdo: o cafezinho traz conselhos sobre a mandíbula, a DTM aparece em situações do dia a dia e o valor do atendimento é mostrado pelo olhar dela. Cada post também precisa funcionar sozinho.\n\nSão 6 posts no feed (4 Reels e 2 carrosséis). Natal não entra nas entregas. Cirurgia ortognática fica de fora para não repetir.",
-  "mood": "espontâneo, próximo, leve e com personalidade",
+  "theme": "ATM e DTM no clima de fim de ano, num mês mais equilibrado.",
+  "concept": "Dezembro é um mês mais equilibrado entre formatos e abordagens: trend, conversa, educação aplicada, valor do atendimento e retrospectiva.\n\nA pedido da Vivi, ATM e DTM voltam ligadas ao fim de ano. O conceito já foi apresentado no perfil, então agora o foco é a vida real dessa época: refeições, conversas longas e gargalhadas das festas, que podem pesar para quem tem DTM.\n\nO papel de cada post:\n• 09/12, trend \"também sou\": apresenta a Vivi além da profissão, de forma leve.\n• 11/12, cafezinho: conselhos curtos que puxam ATM e DTM sem virar aula.\n• 16/12, DTM: situações simples, comuns nas festas, que a DTM pode afetar.\n• 18/12, \"não é só acupuntura\": o que o cuidado significa na rotina dos pacientes (pauta em validação).\n• 23/12, \"quanto custa\": o que existe por trás de uma sessão, sem divulgar preço.\n• 30/12, retrospectiva: fecha o ano retomando as versões da Vivi da trend do início do mês.\n\nSão 6 posts no feed (4 Reels e 2 carrosséis). Natal não entra nas entregas. Cirurgia ortognática fica de fora para não repetir.",
+  "mood": "leve, próximo, útil e com clima de fim de ano",
   "palette": [
     "#2A211D",
     "#4A3A30",
@@ -19,12 +19,12 @@
   ],
   "goals": [
     {
-      "title": "Equilibrar o perfil: mais da Vivi junto com o conteúdo técnico",
-      "how": "A trend \"também sou\", o cafezinho e a retrospectiva trazem os gostos, objetivos e outras versões dela."
+      "title": "Equilibrar o mês entre formatos e abordagens",
+      "how": "Trend, conversa, educação aplicada, valor do atendimento e retrospectiva."
     },
     {
-      "title": "Aprofundar ATM e DTM com situações do dia a dia",
-      "how": "Conselhos do cafezinho e carrossel educativo sobre DTM."
+      "title": "Levar ATM e DTM para o dia a dia do fim de ano",
+      "how": "Cafezinho com conselhos e carrossel com situações comuns nas festas, sem repetir o conceito já publicado."
     },
     {
       "title": "Mostrar o valor do atendimento",
@@ -33,22 +33,22 @@
   ],
   "phases": [
     {
-      "name": "Aproximar",
+      "name": "Abrir",
       "start": "2026-12-09",
       "end": "2026-12-11",
-      "intent": "Trazer mais da Vivi além da profissional e abrir a conversa no cafezinho."
+      "intent": "Trend leve com a Vivi e o cafezinho com conselhos que introduzem ATM e DTM."
     },
     {
-      "name": "Compreender",
+      "name": "Aprofundar",
       "start": "2026-12-16",
       "end": "2026-12-23",
-      "intent": "Dos conselhos do cafezinho para a DTM no dia a dia e para o valor do cuidado."
+      "intent": "A DTM nas situações do fim de ano e o valor do cuidado e do atendimento."
     },
     {
-      "name": "Celebrar",
+      "name": "Fechar",
       "start": "2026-12-30",
       "end": "2026-12-30",
-      "intent": "Fechar o ano mostrando as versões da Vivi em momentos reais de 2026."
+      "intent": "Retrospectiva do ano, retomando a trend do início do mês."
     }
   ],
   "needs": [
@@ -97,14 +97,14 @@
       "key": "vivi-2026-12-cafezinho",
       "hook": "Aceita um cafezinho com a Vivi?",
       "essential": true,
-      "about": "Um cafezinho com a Vivi: capa com foto dela tomando café e, em cada xícara, um conselho do dia a dia que introduz ATM e DTM sem virar aula.",
+      "about": "Um cafezinho com a Vivi: capa com foto dela tomando café e, em cada xícara, um conselho curto que puxa ATM e DTM para o fim de ano, sem virar aula.",
       "note": "Carrossel • Conexão e aconselhamento • Complexidade média\n\nObjetivo: criar proximidade e introduzir, de forma indireta, o tema de ATM e DTM com conselhos úteis para o dia a dia.\n\nConceito e execução: capa com foto da Vivi tomando café. Nos cards seguintes, uma xícara vista de cima com um conselho por vez. Sugestões:\n• \"Perceba se você costuma apertar os dentes enquanto está concentrado.\"\n• \"Acordar frequentemente com a mandíbula cansada merece atenção.\"\n• \"Você não precisa esperar a dor atrapalhar suas refeições para procurar ajuda.\"\n• \"Um estalo isolado nem sempre significa que há um problema.\"\nFechar com um convite para observar a própria rotina, sem transformar o post em aula ou diagnóstico.\n\nDireção criativa: referência @thaisgisse (fotografia pessoal, xícaras, fundos estampados, tipografia expressiva e frases curtas), adaptada à identidade da Vivi, sem copiar as artes.\n\nMateriais da Vivi: foto tomando café e validação dos conselhos.\n\nPara aprovação: abordagem, foto e orientações clínicas."
     },
     {
       "key": "vivi-2026-12-coisas-simples-dtm",
       "hook": "Coisas simples que podem deixar de ser simples quando você tem DTM",
-      "about": "Morder um sanduíche, bocejar, conversar muito tempo, dar uma gargalhada: situações do dia a dia que a DTM pode afetar, terminando com o convite para a avaliação.",
-      "note": "Carrossel • Educação • Complexidade média a alta\n\nObjetivo: aprofundar ATM e DTM sem repetir conceitos introdutórios já publicados.\n\nConceito e execução: ações do dia a dia que podem ser afetadas pela DTM: morder um sanduíche, bocejar, conversar por muito tempo e dar uma gargalhada. Cada card mostra uma situação com texto curto, ligando a possíveis sintomas ou limitações. Fechar reforçando que sintomas recorrentes merecem avaliação, sem levar ao autodiagnóstico.\n\nDireção criativa: imagens conceituais e fotográficas geradas por IA, com detalhes do rosto, da mandíbula e do corpo em movimento. Referência @jadercolombinosocialmedia: imagem como elemento central, texto direto e linguagem educativa. Revisar qualquer representação anatômica.\n\nMateriais da Vivi: validação clínica dos exemplos e das imagens. Não precisa gravar.\n\nPara aprovação: recorte educativo e conferir se não repete conteúdo já publicado."
+      "about": "Morder um sanduíche, bocejar, conversar muito tempo, dar uma gargalhada: situações comuns nas festas de fim de ano que a DTM pode afetar. Termina com o convite para a avaliação.",
+      "note": "Carrossel • Educação • Complexidade média a alta\n\nObjetivo: aprofundar ATM e DTM sem repetir conceitos introdutórios já publicados, ligando ao fim de ano (pedido da Vivi).\n\nConceito e execução: ações do dia a dia que podem ser afetadas pela DTM: morder um sanduíche, bocejar, conversar por muito tempo e dar uma gargalhada. Cada card mostra uma situação com texto curto, ligando a possíveis sintomas ou limitações. Fechar reforçando que sintomas recorrentes merecem avaliação, sem levar ao autodiagnóstico.\n\nDireção criativa: imagens conceituais e fotográficas geradas por IA, com detalhes do rosto, da mandíbula e do corpo em movimento. Referência @jadercolombinosocialmedia: imagem como elemento central, texto direto e linguagem educativa. Revisar qualquer representação anatômica.\n\nMateriais da Vivi: validação clínica dos exemplos e das imagens. Não precisa gravar.\n\nPara aprovação: recorte educativo e conferir se não repete conteúdo já publicado."
     },
     {
       "key": "vivi-2026-12-nao-e-so-acupuntura",
@@ -126,5 +126,5 @@
       "note": "Reels • Marca pessoal • Complexidade média\n\nObjetivo: encerrar o ano com uma retrospectiva leve, pessoal e profissional, retomando as diferentes versões da Vivi.\n\nConceito e execução: montagem de fotos e vídeos reais de 2026: aulas, palestras, atendimentos, momentos divertidos, conquistas e experiências pessoais. A abertura pode ser \"As muitas versões de mim que viveram 2026\", ligando ao primeiro Reels do mês. Evitar que vire currículo ou mensagem genérica.\n\nDireção criativa: edição dinâmica, música adequada, recortes de acervo e legendas curtas. Priorizar espontaneidade e personalidade.\n\nMateriais da Vivi: seleção de registros pessoais e profissionais, os principais momentos do ano e autorização de uso de imagem de terceiros, quando precisar.\n\nPara aprovação: seleção de registros, texto de abertura e tom."
     }
   ],
-  "textRefresh": "vivi-2026-12-texto-equilibrio"
+  "textRefresh": "vivi-2026-12-texto-conceito-2"
 }

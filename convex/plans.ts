@@ -519,6 +519,15 @@ export const apply = internalMutation({
           phases: it.phases ?? existing.phases,
           updatedAt: Date.now(),
         });
+        if (it.pieces) {
+          const byId = new Map(existing.pieces.map((x) => [x.contentId, x]));
+          for (const p of it.pieces) {
+            const c = await ctx.db.query("contents").withIndex("by_import_key", (q) => q.eq("importKey", p.key)).first();
+            const cur = c && byId.get(c._id);
+            if (cur) byId.set(c._id, { ...cur, hook: p.hook ?? cur.hook, about: p.about ?? cur.about, note: p.note ?? cur.note });
+          }
+          await ctx.db.patch(existing._id, { pieces: existing.pieces.map((x) => byId.get(x.contentId) ?? x) });
+        }
         await ctx.db.insert("importTombstones", { key: it.textRefresh });
         return `${it.key}: textos do plano atualizados (${it.textRefresh})`;
       }

@@ -3,7 +3,7 @@
   "client": "vivi",
   "month": "2026-12",
   "theme": "ATM e DTM no clima de fim de ano, num mês mais equilibrado.",
-  "concept": "Dezembro é um mês mais equilibrado entre formatos e abordagens: trend, conversa, educação aplicada, valor do atendimento e retrospectiva.\n\nA pedido da Vivi, ATM e DTM voltam ligadas ao fim de ano. O conceito já foi apresentado no perfil, então agora o foco é a vida real dessa época: refeições, conversas longas e gargalhadas das festas, que podem pesar para quem tem DTM.\n\nO papel de cada post:\n• 09/12, trend \"também sou\": apresenta a Vivi além da profissão, de forma leve.\n• 11/12, cafezinho: conselhos curtos que puxam ATM e DTM sem virar aula.\n• 16/12, DTM: situações simples, comuns nas festas, que a DTM pode afetar.\n• 18/12, \"não é só acupuntura\": o que o cuidado significa na rotina dos pacientes (pauta em validação).\n• 23/12, \"quanto custa\": o que existe por trás de uma sessão, sem divulgar preço.\n• 30/12, retrospectiva: fecha o ano retomando as versões da Vivi da trend do início do mês.\n\nSão 6 posts no feed (4 Reels e 2 carrosséis). Natal não entra nas entregas. Cirurgia ortognática fica de fora para não repetir.",
+  "concept": "Dezembro é um mês mais equilibrado entre formatos e abordagens: trend, conversa, educação aplicada, valor do atendimento e retrospectiva.\n\nA pedido da Vivi, ATM e DTM voltam ligadas ao fim de ano. O conceito já foi apresentado no perfil, então agora o foco é a vida real dessa época: refeições, conversas longas e gargalhadas das festas, que podem pesar para quem tem DTM.\n\nO papel de cada post:\n• 09/12, trend \"também sou\": apresenta a Vivi além da profissão, de forma leve.\n• 11/12, cafezinho: conselhos curtos que puxam ATM e DTM sem virar aula.\n• 16/12, DTM: situações simples, comuns nas festas, que a DTM pode afetar.\n• 18/12, \"não é só acupuntura\": o que o cuidado significa na rotina dos pacientes (pauta em validação).\n• 23/12, \"quanto custa\": a sessão custa menos do que continuar convivendo com a dor e com o que ela tira da rotina.\n• 30/12, retrospectiva: fecha o ano retomando as versões da Vivi da trend do início do mês.\n\nSão 6 posts no feed (4 Reels e 2 carrosséis). Natal não entra nas entregas. Cirurgia ortognática fica de fora para não repetir.",
   "mood": "leve, próximo, útil e com clima de fim de ano",
   "palette": [
     "#2A211D",
@@ -28,7 +28,7 @@
     },
     {
       "title": "Mostrar o valor do atendimento",
-      "how": "O que o cuidado significa e o que existe por trás de uma sessão, sem divulgar preço."
+      "how": "O que o cuidado significa e o quanto custa não cuidar, sem divulgar preço."
     }
   ],
   "phases": [
@@ -115,8 +115,8 @@
     {
       "key": "vivi-2026-12-quanto-custa",
       "hook": "Quanto custa uma sessão comigo?",
-      "about": "A pergunta \"Quanto custa uma sessão comigo?\" e, na tela, o que existe por trás do atendimento: escuta, avaliação, raciocínio clínico e acompanhamento. Sem divulgar preço.",
-      "note": "Reels • Posicionamento • Complexidade baixa\n\nObjetivo: trabalhar a percepção de valor do atendimento sem virar divulgação de preço.\n\nConceito e execução: abre com \"Quanto custa uma sessão comigo?\" e respostas curtas vão surgindo na tela, na dinâmica da referência. Explorar o que compõe uma sessão: tempo de escuta, avaliação, raciocínio clínico e acompanhamento. Exemplos:\n• \"Um cuidado pensado para a sua realidade.\"\n• \"Tempo para entender o que você precisa.\"\n• \"Um plano de cuidado, não uma receita pronta.\"\n\nDireção criativa: vídeo espontâneo da Vivi ou acervo clínico, com textos em sequência. Manter a provocação do formato original, sem comparar preço com anti-inflamatório nem sugerir troca de medicamentos.\n\nMateriais da Vivi: vídeo de base e validação da abordagem. Não precisa divulgar preço.\n\nPara aprovação: validar o texto, principalmente o gancho e as respostas."
+      "about": "A pergunta \"Quanto custa uma sessão comigo?\" e, a cada tela, a resposta: menos do que continuar convivendo com a dor e com o que ela tira da sua rotina. Sem divulgar preço.",
+      "note": "Reels • Posicionamento • Complexidade baixa\n\nObjetivo: trabalhar a percepção de valor mostrando o custo de não cuidar, sem divulgar preço.\n\nConceito e execução: abre com \"Quanto custa uma sessão comigo?\" sobre uma cena do consultório. Nas telas seguintes, cenas de atendimento com uma resposta por vez, sempre começando com \"menos que...\". A ideia é comparar o valor da sessão com o que a dor custa quando não é cuidada. Sugestões de respostas, ligadas ao fim de ano:\n• \"Menos que passar as festas com dor.\"\n• \"Menos que adiar a vida por causa da dor.\"\n• \"Menos que perder dias de trabalho.\"\n• \"Menos que conviver anos com uma dor que tem cuidado.\"\nFecho na legenda: \"E quanto custa continuar sem cuidar de você?\"\n\nDireção criativa: referência @isadoraafisio. Cenas reais de atendimento, texto central com destaque na palavra \"sessão\" e as respostas em letra cursiva sobre o vídeo desfocado. Adaptar à identidade da Vivi, sem copiar a arte. Dá para fazer como Reels ou como carrossel de vídeos, igual à referência.\n\nMateriais da Vivi: vídeos curtos do consultório e de atendimentos, e validação das respostas.\n\nCuidado: comparar com remédio ou cirurgia (\"menos que viver de anti-inflamatório\", \"menos que uma cirurgia\") só se a Vivi validar, para não sugerir que a sessão substitui tratamento médico.\n\nPara aprovação: validar o gancho e as respostas."
     },
     {
       "key": "vivi-2026-12-retrospectiva",
@@ -126,5 +126,5 @@
       "note": "Reels • Marca pessoal • Complexidade média\n\nObjetivo: encerrar o ano com uma retrospectiva leve, pessoal e profissional, retomando as diferentes versões da Vivi.\n\nConceito e execução: montagem de fotos e vídeos reais de 2026: aulas, palestras, atendimentos, momentos divertidos, conquistas e experiências pessoais. A abertura pode ser \"As muitas versões de mim que viveram 2026\", ligando ao primeiro Reels do mês. Evitar que vire currículo ou mensagem genérica.\n\nDireção criativa: edição dinâmica, música adequada, recortes de acervo e legendas curtas. Priorizar espontaneidade e personalidade.\n\nMateriais da Vivi: seleção de registros pessoais e profissionais, os principais momentos do ano e autorização de uso de imagem de terceiros, quando precisar.\n\nPara aprovação: seleção de registros, texto de abertura e tom."
     }
   ],
-  "textRefresh": "vivi-2026-12-texto-conceito-2"
+  "textRefresh": "vivi-2026-12-texto-quanto-custa"
 }

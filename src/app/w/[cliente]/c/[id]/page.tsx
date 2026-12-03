@@ -5,16 +5,18 @@ import { Attachments } from "@/components/content/Attachments";
 import { References } from "@/components/content/References";
 import { useParams, useRouter } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { api } from "@convex/_generated/api";
 import type { Id } from "@convex/_generated/dataModel";
 import { Loading, buttonClass } from "@/components/brand";
 import { StatusMenu } from "@/components/StatusMenu";
 import { TrashButton } from "@/components/Trash";
 import { CaptionPicker } from "@/components/content/CaptionPicker";
-import { CommentThread, HistoryList } from "@/components/content/CommentThread";
+import { CommentThread, HistoryList, pinNumbers, type DraftPin } from "@/components/content/CommentThread";
+import { CompareButton } from "@/components/content/CompareVersions";
+import { InstagramPreview } from "@/components/content/InstagramPreview";
 import { DecisionSheet } from "@/components/content/DecisionSheet";
-import { MediaViewer, PostBar } from "@/components/content/MediaViewer";
+import { MediaViewer, PostBar, type Pin } from "@/components/content/MediaViewer";
 import { FeedPreview, highlightFor } from "@/components/feed/FeedPreview";
 import { longDate, stamp } from "@/lib/dates";
 import { FORMAT, PLATFORM } from "@/lib/labels";
@@ -29,18 +31,47 @@ export default function ConteudoPage() {
   const restore = useMutation(api.contents.restore);
   const contentId = id as Id<"contents">;
   const data = useQuery(api.contents.get, { contentId });
-  const [tab, setTab] = useState<Tab>("legenda");
+  // Link da notificação abre direto nos comentários (?aba=comentarios).
+  const [tab, setTab] = useState<Tab>(() =>
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("aba") === "comentarios" ? "comentarios" : "legenda",
+  );
   const [sheet, setSheet] = useState<null | "aprovar" | "ajuste">(null);
   const [card, setCard] = useState(0);
   const [justApproved, setJustApproved] = useState(false);
   const onIndex = useCallback((i: number) => setCard(i), []);
+  const [pinMode, setPinMode] = useState(false);
+  const [draftPin, setDraftPin] = useState<DraftPin | null>(null);
+  const [jump, setJump] = useState<{ index: number; key: number } | null>(null);
+  const [igOpen, setIgOpen] = useState(false);
+
+  const comments = data?.comments;
+  const pins = useMemo<Pin[]>(() => {
+    if (!comments) return [];
+    const numbers = pinNumbers(comments);
+    return comments
+      .filter((c) => numbers.has(c._id))
+      .map((c) => ({ card: c.mediaOrder!, x: c.pinX!, y: c.pinY!, label: String(numbers.get(c._id)) }));
+  }, [comments]);
+
+  const scrollToMedia = () => document.getElementById("midia-da-peca")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const startPin = () => {
+    setTab("comentarios");
+    setPinMode(true);
+    scrollToMedia();
+  };
+  const showPin = (cardNumber: number) => {
+    setJump({ index: cardNumber - 1, key: Date.now() });
+    scrollToMedia();
+  };
 
   if (data === undefined) return <Loading />;
-  const { content, media, captions, decision, comments, queue, viewer, client, briefing } = data;
+  const { content, media, captions, decision, queue, viewer, client, briefing } = data;
+  const thread = data.comments;
+  const visiblePins: Pin[] = tab === "comentarios" || pinMode ? [...pins, ...(draftPin ? [{ ...draftPin, label: "+", draft: true }] : [])] : [];
   const base = `/w/${cliente}`;
   const waiting = content.status === "aguardando";
   const chosen = captions.find((c) => c.chosen);
-  const rootComments = comments.length;
+  const rootComments = thread.length;
   const highlight = highlightFor(content, media);
 
   const tabs: { id: Tab; label: string }[] = [
@@ -69,8 +100,17 @@ export default function ConteudoPage() {
       </div>
 
       <div className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,440px)] md:items-start md:gap-12">
-        <div className="md:sticky md:top-4">
+        <div id="midia-da-peca" className="scroll-mt-4 md:sticky md:top-4">
           <MediaViewer
+            pins={visiblePins}
+            pinMode={pinMode}
+            onPick={(cardNumber, x, y) => {
+              setDraftPin({ card: cardNumber, x, y });
+              setPinMode(false);
+              setTimeout(() => document.getElementById("novo-comentario")?.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+            }}
+            onCancelPin={() => setPinMode(false)}
+            jumpTo={jump}
             media={media}
             format={content.format}
             status={content.status}
@@ -81,6 +121,24 @@ export default function ConteudoPage() {
             title={content.title}
           />
           {content.platform === "instagram" && media.length > 0 && <PostBar />}
+          {media.length > 0 && (
+            <div className="flex flex-wrap gap-2 px-4 pt-3 md:px-0">
+              {content.platform === "instagram" && (
+                <button
+                  type="button"
+                  onClick={() => setIgOpen(true)}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-vinho px-3.5 text-sm font-semibold text-white hover:bg-vinho-escuro"
+                >
+                  <svg viewBox="0 0 24 24" className="size-4 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
+                    <rect x="6" y="2.5" width="12" height="19" rx="3" />
+                    <path d="M10.5 18.5h3" />
+                  </svg>
+                  Ver no celular
+                </button>
+              )}
+              <CompareButton contentId={content._id} version={content.version} />
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-6 px-6 pt-6 md:px-0 md:pt-2">
@@ -165,7 +223,17 @@ export default function ConteudoPage() {
             </div>
             <div role="tabpanel" id={`painel-${tab}`} aria-labelledby={`tab-${tab}`} className="pt-5">
               {tab === "legenda" && <CaptionPicker captions={captions} locked={!waiting && viewer.role !== "admin"} />}
-              {tab === "comentarios" && <CommentThread contentId={contentId} comments={comments} accent={client.accentColor} />}
+              {tab === "comentarios" && (
+                <CommentThread
+                  contentId={contentId}
+                  comments={thread}
+                  accent={client.accentColor}
+                  draftPin={draftPin}
+                  onStartPin={media.some((m) => m.kind === "imagem") ? startPin : undefined}
+                  onClearPin={() => setDraftPin(null)}
+                  onShowPin={showPin}
+                />
+              )}
               {tab === "historico" && <HistoryList contentId={contentId} />}
               {tab === "briefing" && briefing && (
                 <div className="flex flex-col gap-4">
@@ -223,6 +291,23 @@ export default function ConteudoPage() {
         </div>
       )}
 
+      {igOpen && (
+        <InstagramPreview
+          media={media}
+          format={content.format}
+          caption={(() => {
+            const c = chosen ?? captions[0];
+            if (!c) return "";
+            return [c.text, c.cta, c.hashtags].filter(Boolean).join("\n\n");
+          })()}
+          clientName={client.name}
+          instagram={client.instagram}
+          photoUrl={client.photoUrl}
+          accent={client.accentColor}
+          onClose={() => setIgOpen(false)}
+        />
+      )}
+
       <DecisionSheet
         open={sheet !== null}
         initial={sheet ?? "aprovar"}
@@ -235,6 +320,14 @@ export default function ConteudoPage() {
         nextHref={queue.nextId ? `${base}/c/${queue.nextId}` : null}
         remaining={queue.remaining}
         onDecided={(d) => setJustApproved(d.type !== "ajuste")}
+        onMarkOnArt={
+          media.some((m) => m.kind === "imagem")
+            ? () => {
+                setSheet(null);
+                startPin();
+              }
+            : undefined
+        }
       />
     </main>
   );

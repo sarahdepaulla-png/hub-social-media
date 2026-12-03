@@ -1288,3 +1288,92 @@ describe("materiais para baixar na peça", () => {
     expect((await as(admin).query(api.contents.get, { contentId })).content.attachments).toHaveLength(0);
   });
 });
+
+describe("comentários com ponto e áudio", () => {
+  test("ponto na arte e áudio voltam na peça, e só texto vazio sem áudio falha", async () => {
+    const { t, as, liliUser, waiting } = await setup();
+    const id = waiting[0];
+    await as(liliUser).mutation(api.comments.add, { contentId: id, body: "Troca esta foto", mediaOrder: 2, pinX: 31.26, pinY: 70 });
+    const audioId = await t.run(async (ctx) => ctx.storage.store(new Blob(["abc"], { type: "audio/mp4" })));
+    await as(liliUser).mutation(api.comments.add, { contentId: id, body: "", audioId, audioSecs: 12 });
+    await expect(as(liliUser).mutation(api.comments.add, { contentId: id, body: "  " })).rejects.toThrow(/grave um áudio/);
+    await expect(as(liliUser).mutation(api.comments.add, { contentId: id, body: "x", pinX: 120, pinY: 5, mediaOrder: 1 })).rejects.toThrow(/Marque/);
+    const data = await as(liliUser).query(api.contents.get, { contentId: id });
+    const pin = data.comments.find((c) => c.pinX !== null)!;
+    expect(pin).toMatchObject({ mediaOrder: 2, pinX: 31.3, pinY: 70 });
+    const audio = data.comments.find((c) => c.audioUrl)!;
+    expect(audio.audioSecs).toBe(12);
+  });
+});
+
+describe("antes e depois", () => {
+  test("compara a versão anterior com a atual", async () => {
+    const { t, as, admin, waiting } = await setup();
+    const id = waiting[0];
+    await t.run(async (ctx) => {
+      const c = (await ctx.db.get(id))!;
+      const img = await ctx.storage.store(new Blob(["png"], { type: "image/png" }));
+      await ctx.db.insert("media", { contentId: id, version: c.version, order: 0, kind: "imagem", storageId: img });
+    });
+    expect(await as(admin).query(api.contents.compare, { contentId: id })).toBeNull();
+    await as(admin).mutation(api.contents.newVersion, { contentId: id, copyMedia: true });
+    const cmp = await as(admin).query(api.contents.compare, { contentId: id });
+    expect(cmp?.afterVersion).toBe(cmp!.beforeVersion + 1);
+    expect(cmp!.cards.every((c) => !c.changed)).toBe(true);
+  });
+});
+
+describe("agenda e resumo semanal", () => {
+  test("link secreto gera a agenda .ics só da cliente certa", async () => {
+    const { t, as, liliUser } = await setup();
+    const token = await as(liliUser).mutation(api.agenda.link, { slug: "lili" });
+    expect(await as(liliUser).mutation(api.agenda.link, { slug: "lili" })).toBe(token);
+    await expect(as(liliUser).mutation(api.agenda.link, { slug: "bia" })).rejects.toThrow(/não encontrado/);
+    await expect(as(liliUser).mutation(api.agenda.link, { slug: "lili", renew: true })).rejects.toThrow(/estúdio/);
+    // Datas perto de hoje para entrar na janela da agenda.
+    await t.run(async (ctx) => {
+      const lili = (await ctx.db.query("clients").withIndex("by_slug", (q) => q.eq("slug", "lili")).unique())!;
+      const all = await ctx.db.query("contents").withIndex("by_client_date", (q) => q.eq("clientId", lili._id)).collect();
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+      for (const c of all) await ctx.db.patch(c._id, { date: today });
+    });
+    const ics = (await t.query(api.agenda.feed, { token }))!;
+    expect(ics).toContain("BEGIN:VCALENDAR");
+    expect(ics).toContain("X-WR-CALNAME:Posts Lili");
+    expect(ics.match(/BEGIN:VEVENT/g)!.length).toBeGreaterThan(0);
+    expect(ics.split("\r\n").every((l) => new TextEncoder().encode(l).length <= 75)).toBe(true);
+    expect(await t.query(api.agenda.feed, { token: "x".repeat(20) })).toBeNull();
+  });
+
+  test("resumo pula quem desligou e quem não tem nada na semana", async () => {
+    const { t } = await setup();
+    const data = await t.query(internal.agenda.weeklyData, { today: "2026-10-05" });
+    const lili = data.clients.find((c) => c.client.slug === "lili");
+    expect(lili?.recipients.map((r) => r.email)).toContain("lili@x.com");
+    expect(lili!.week.every((p) => p.date >= "2026-10-05" && p.date <= "2026-10-11")).toBe(true);
+    await t.run(async (ctx) => {
+      const c = (await ctx.db.query("clients").withIndex("by_slug", (q) => q.eq("slug", "lili")).unique())!;
+      await ctx.db.patch(c._id, { weeklyDigest: false });
+    });
+    const after = await t.query(internal.agenda.weeklyData, { today: "2026-10-05" });
+    expect(after.clients.find((c) => c.client.slug === "lili")).toBeUndefined();
+    const empty = await t.query(internal.agenda.weeklyData, { today: "2031-01-06" });
+    expect(empty.clients.every((c) => c.waiting.length > 0)).toBe(true);
+  });
+});
+
+describe("notificações", () => {
+  test("aparelho inscrito fica com a conta e sai ao desligar", async () => {
+    const { t, as, liliUser, admin } = await setup();
+    await as(liliUser).mutation(api.pushSubs.subscribe, { endpoint: "https://push.example/1", p256dh: "k", auth: "a" });
+    expect((await as(liliUser).query(api.pushSubs.status, { endpoint: "https://push.example/1" })).subscribed).toBe(true);
+    const lili = await t.run(async (ctx) => (await ctx.db.query("clients").withIndex("by_slug", (q) => q.eq("slug", "lili")).unique())!._id);
+    expect(await t.query(internal.pushSubs.targets, { clientId: lili })).toHaveLength(1);
+    expect(await t.query(internal.pushSubs.targets, { admins: true })).toHaveLength(0);
+    expect(await t.query(internal.pushSubs.targets, { clientId: lili, exceptUserId: liliUser })).toHaveLength(0);
+    await as(admin).mutation(api.pushSubs.unsubscribe, { endpoint: "https://push.example/1" });
+    expect(await t.query(internal.pushSubs.targets, { clientId: lili })).toHaveLength(1);
+    await as(liliUser).mutation(api.pushSubs.unsubscribe, { endpoint: "https://push.example/1" });
+    expect(await t.query(internal.pushSubs.targets, { clientId: lili })).toHaveLength(0);
+  });
+});

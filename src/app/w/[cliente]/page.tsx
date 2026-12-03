@@ -6,6 +6,7 @@ import { api } from "@convex/_generated/api";
 import { Asterisk, Loading, SelectionBox, StatusTag, Thumb, buttonClass } from "@/components/brand";
 import { useWorkspace } from "@/components/WorkspaceShell";
 import { StatusMenu } from "@/components/StatusMenu";
+import { PushPrompt } from "@/components/PushPrompt";
 import { currentMonth, monthName, shortDate, todayISO } from "@/lib/dates";
 import { BRIEF_STATUS, FORMAT, PLATFORM } from "@/lib/labels";
 
@@ -166,6 +167,11 @@ export default function InicioPage() {
       </section>
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
+        {!admin && (
+          <div className="mx-6 -mb-4">
+            <PushPrompt who="cliente" />
+          </div>
+        )}
         <section aria-label="Resumo do mês" className="mx-6 grid grid-cols-6 border-y border-linha md:grid-cols-5">
           {[
             { n: counts.publicados, label: "Postados", status: "publicado" as const },

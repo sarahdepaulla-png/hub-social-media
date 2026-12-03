@@ -104,7 +104,11 @@ export default defineSchema({
     ),
     feedShowPlanned: v.optional(v.boolean()), // mostra as peças do calendário no topo da prévia
     folders: v.optional(v.array(v.string())), // pastas criadas no painel do estúdio (ficam mesmo vazias)
-  }).index("by_slug", ["slug"]),
+    calendarToken: v.optional(v.string()), // link secreto da agenda (.ics) com os posts
+    weeklyDigest: v.optional(v.boolean()), // resumo semanal por e-mail; vazio = ligado
+  })
+    .index("by_slug", ["slug"])
+    .index("by_calendar_token", ["calendarToken"]),
 
   contents: defineTable({
     clientId: v.id("clients"),
@@ -192,6 +196,12 @@ export default defineSchema({
     body: v.string(),
     mediaOrder: v.optional(v.number()), // card do carrossel citado
     decisionId: v.optional(v.id("decisions")), // comentário que veio junto de uma decisão
+    // Ponto marcado na arte (em % da largura e da altura do card).
+    pinX: v.optional(v.number()),
+    pinY: v.optional(v.number()),
+    // Áudio gravado no comentário.
+    audioId: v.optional(v.id("_storage")),
+    audioSecs: v.optional(v.number()),
   }).index("by_content", ["contentId"]),
 
   ideas: defineTable({
@@ -450,6 +460,17 @@ export default defineSchema({
   })
     .index("by_target", ["targetId"])
     .index("by_client_kind", ["clientId", "kind"]),
+  // Celulares e computadores que aceitaram receber notificação.
+  pushSubs: defineTable({
+    userId: v.id("users"),
+    endpoint: v.string(),
+    p256dh: v.string(),
+    auth: v.string(),
+    device: v.optional(v.string()),
+    lastOkAt: v.optional(v.number()),
+  })
+    .index("by_user", ["userId"])
+    .index("by_endpoint", ["endpoint"]),
   // Cópia de segurança diária de tudo (arquivo JSON no storage).
   backups: defineTable({
     storageId: v.id("_storage"),

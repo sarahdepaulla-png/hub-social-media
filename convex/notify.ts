@@ -29,7 +29,7 @@ export const noticeData = internalQuery({
     }
     const admins = (await ctx.db.query("users").collect()).filter((u) => u.role === "admin" && u.name);
     return {
-      client: { name: client.name, slug: client.slug },
+      client: { _id: client._id, name: client.name, slug: client.slug },
       pieces: pieces.sort((a, b) => a.date.localeCompare(b.date)),
       recipients: [...people.values()],
       adminName: admins[0]?.name ?? null,

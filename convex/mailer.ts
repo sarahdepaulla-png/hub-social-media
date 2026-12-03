@@ -186,6 +186,15 @@ export const sendApproval = internalAction({
       await ctx.runMutation(internal.notify.markNotice, { noticeId, error: "As peças saíram de aprovação antes do envio." });
       return;
     }
+    // Notificação no celular sai junto com o e-mail (mesmo sem e-mail configurado).
+    const one = data.pieces.length === 1;
+    await ctx.scheduler.runAfter(0, internal.push.send, {
+      clientId: data.client._id,
+      title: one ? "Tem conteúdo para aprovar" : `${data.pieces.length} conteúdos para aprovar`,
+      body: one ? data.pieces[0].title : data.pieces.map((p) => p.title).slice(0, 3).join(", "),
+      url: one ? `/w/${data.client.slug}/c/${data.pieces[0]._id}` : `/w/${data.client.slug}/aprovar`,
+      tag: `aprovar-${data.client.slug}`,
+    });
     if (data.recipients.length === 0) {
       await ctx.runMutation(internal.notify.markNotice, { noticeId, error: "A cliente ainda não tem e-mail cadastrado no Hub." });
       return;
@@ -365,5 +374,124 @@ export const sendNoticeAnswer = internalAction({
 <tr><td style="padding:8px 28px 28px"><a href="${link}" style="display:inline-block;background:#5c0f31;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px">Ver nos Avisos</a></td></tr>
 </table></td></tr></table></body></html>`;
     await mail.transport.sendMail({ from: { name: process.env.MAIL_FROM_NAME || "Hub Social Media", address: mail.user }, to, subject, text: `${line}\n\n${link}`, html });
+  },
+});
+
+const WEEKDAY = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const STATUS_WEEK: Record<string, string> = {
+  producao: "em produção",
+  aguardando: "esperando você",
+  ajuste: "em ajuste",
+  aprovado: "aprovado",
+  agendado: "agendado",
+  publicado: "postado",
+};
+
+function dayLabel(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const wd = WEEKDAY[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()];
+  return `${wd} ${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}`;
+}
+
+export function weeklyEmail({
+  name,
+  clientName,
+  from,
+  week,
+  waiting,
+  link,
+}: {
+  name: string | null;
+  clientName: string;
+  from: string;
+  week: { title: string; date: string; time: string | null; format: string; status: string }[];
+  waiting: { title: string; date: string }[];
+  link: string;
+}) {
+  const hi = name ? `Oi, ${name.split(" ")[0]}!` : "Oi!";
+  const subject = waiting.length
+    ? `Sua semana no Hub: ${week.length} ${week.length === 1 ? "post" : "posts"} e ${waiting.length} para aprovar`
+    : `Sua semana no Hub: ${week.length} ${week.length === 1 ? "post" : "posts"} no ar`;
+  const weekLines = week.map(
+    (p) => `${dayLabel(p.date)}${p.time ? ` ${p.time}` : ""}  ${p.title} (${FORMAT_LABEL[p.format] ?? p.format}, ${STATUS_WEEK[p.status] ?? p.status})`,
+  );
+  const waitLines = waiting.map((p) => `${shortDate(p.date)}  ${p.title}`);
+  const text = [
+    hi,
+    "",
+    `Este é o resumo da semana de ${clientName}.`,
+    "",
+    ...(week.length ? ["No ar esta semana:", ...weekLines, ""] : ["Nenhum post programado para esta semana.", ""]),
+    ...(waiting.length ? ["Esperando a sua aprovação:", ...waitLines, ""] : []),
+    "Abrir o Hub:",
+    link,
+    "",
+    from,
+  ].join("\n");
+  const row = (left: string, title: string, right: string, hot = false) =>
+    `<tr><td style="padding:10px 0;border-top:1px solid #f3dbe6;font-size:15px">
+<span style="display:inline-block;min-width:96px;font-weight:700">${escape(left)}</span>${escape(title)}
+<span style="color:${hot ? "#c2186b" : "#7a4a5e"};font-weight:${hot ? 700 : 400}"> · ${escape(right)}</span></td></tr>`;
+  const weekRows = week
+    .map((p) => row(`${dayLabel(p.date)}${p.time ? ` ${p.time}` : ""}`, p.title, STATUS_WEEK[p.status] ?? p.status, p.status === "aguardando"))
+    .join("");
+  const waitRows = waiting.map((p) => row(shortDate(p.date), p.title, "esperando você", true)).join("");
+  const section = (title: string, rows: string) =>
+    `<tr><td style="padding:18px 28px 0;font-size:13px;font-weight:700;letter-spacing:.02em">${title}</td></tr>
+<tr><td style="padding:4px 28px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table></td></tr>`;
+  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#f8ece6;font-family:Helvetica,Arial,sans-serif;color:#5c0f31">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8ece6;padding:32px 16px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden">
+<tr><td style="background:#ff8dc7;padding:28px 28px 22px">
+<div style="font-size:13px;font-weight:700;letter-spacing:.02em;color:#5c0f31">HUB SOCIAL MEDIA</div>
+<div style="font-size:40px;line-height:1;font-weight:800;letter-spacing:-.04em;color:#ffffff;margin-top:14px">Sua semana<br>no Hub *</div>
+</td></tr>
+<tr><td style="padding:26px 28px 0;font-size:16px;line-height:1.55">
+<p style="margin:0 0 8px;font-weight:700">${escape(hi)}</p>
+<p style="margin:0">Este é o resumo da semana de ${escape(clientName)}.</p>
+</td></tr>
+${week.length ? section("NO AR ESTA SEMANA", weekRows) : `<tr><td style="padding:14px 28px 0;font-size:15px;color:#7a4a5e">Nenhum post programado para esta semana.</td></tr>`}
+${waiting.length ? section("ESPERANDO A SUA APROVAÇÃO", waitRows) : ""}
+<tr><td style="padding:24px 28px 26px">
+<a href="${link}" style="display:inline-block;background:#5c0f31;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px">${waiting.length ? "Aprovar agora" : "Abrir o Hub"}</a>
+</td></tr>
+<tr><td style="padding:0 28px 28px;font-size:13px;line-height:1.5;color:#7a4a5e">
+Enviado toda segunda por ${escape(from)} pelo Hub Social Media.
+</td></tr>
+</table></td></tr></table></body></html>`;
+  return { subject, text, html };
+}
+
+/** Toda segunda de manhã: resumo da semana para cada cliente (só quando há algo para mostrar). */
+export const sendWeekly = internalAction({
+  args: { today: v.optional(v.string()), dryRun: v.optional(v.boolean()) },
+  handler: async (ctx, { today, dryRun }) => {
+    const data = await ctx.runQuery(internal.agenda.weeklyData, { today });
+    const mail = gmail();
+    const site = process.env.SITE_URL?.replace(/\/$/, "");
+    if (!mail || !site) {
+      console.warn("Resumo semanal não enviado: e-mail ou SITE_URL não configurado.");
+      return { sent: 0 };
+    }
+    const fromName = process.env.MAIL_FROM_NAME || data.adminName || "Hub Social Media";
+    let sent = 0;
+    for (const c of data.clients) {
+      for (const r of c.recipients) {
+        const path = `/w/${c.client.slug}${c.waiting.length ? "/aprovar" : ""}`;
+        const link = r.token ? `${site}/acesso/${r.token}?ir=${encodeURIComponent(path)}` : `${site}${path}`;
+        const { subject, text, html } = weeklyEmail({ name: r.name, clientName: c.client.name, from: fromName, week: c.week, waiting: c.waiting, link });
+        if (dryRun) {
+          console.log(`[resumo] ${r.email}: ${subject}`);
+          continue;
+        }
+        try {
+          await mail.transport.sendMail({ from: { name: fromName, address: mail.user }, to: r.email, replyTo: mail.user, subject, text, html });
+          sent++;
+        } catch (err) {
+          console.warn(`Resumo semanal para ${r.email} falhou: ${(err as Error).message?.slice(0, 160)}`);
+        }
+      }
+    }
+    return { sent };
   },
 });

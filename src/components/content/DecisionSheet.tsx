@@ -37,6 +37,7 @@ export function DecisionSheet({
   nextHref,
   remaining,
   onDecided,
+  onMarkOnArt,
 }: {
   open: boolean;
   initial: Choice;
@@ -49,6 +50,7 @@ export function DecisionSheet({
   nextHref: string | null;
   remaining: number;
   onDecided: (d: { decisionId: Id<"decisions">; type: Choice }) => void;
+  onMarkOnArt?: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [choice, setChoice] = useState<Choice>(initial);
@@ -205,6 +207,11 @@ export function DecisionSheet({
                 className="resize-none border-[1.5px] border-campo p-3 text-base font-normal"
               />
             </label>
+            {choice === "ajuste" && onMarkOnArt && (
+              <button type="button" onClick={onMarkOnArt} className="-mt-1 self-start text-left text-sm font-semibold text-rosa-forte underline-offset-2 hover:underline">
+                Mais fácil mostrar? Marque o ponto na arte ou grave um áudio nos comentários
+              </button>
+            )}
             {cardCount > 1 && comment.trim() && (
               <label className="flex items-center gap-2.5 text-sm">
                 <input type="checkbox" checked={aboutCard} onChange={(e) => setAboutCard(e.target.checked)} className="size-[18px] accent-rosa-forte" />

@@ -10,6 +10,7 @@
   
   import type { ApiFromModules, FilterApi, FunctionReference } from "convex/server";
   import type * as access from "../access.js";
+import type * as agenda from "../agenda.js";
 import type * as approvals from "../approvals.js";
 import type * as auth from "../auth.js";
 import type * as briefings from "../briefings.js";
@@ -33,22 +34,26 @@ import type * as lib_fetchPreview from "../lib/fetchPreview.js";
 import type * as lib_log from "../lib/log.js";
 import type * as lib_notify from "../lib/notify.js";
 import type * as lib_opportunities from "../lib/opportunities.js";
-import type * as lib_revisions from "../lib/revisions.js";
 import type * as lib_preview from "../lib/preview.js";
+import type * as lib_push from "../lib/push.js";
+import type * as lib_recipients from "../lib/recipients.js";
+import type * as lib_revisions from "../lib/revisions.js";
 import type * as lib_team from "../lib/team.js";
 import type * as mailer from "../mailer.js";
 import type * as media from "../media.js";
-import type * as notify from "../notify.js";
 import type * as notices from "../notices.js";
+import type * as notify from "../notify.js";
 import type * as opportunities from "../opportunities.js";
 import type * as otp from "../otp.js";
+import type * as panel from "../panel.js";
 import type * as pautas from "../pautas.js";
+import type * as plans from "../plans.js";
 import type * as presence from "../presence.js";
 import type * as previews from "../previews.js";
-import type * as references from "../references.js";
-import type * as panel from "../panel.js";
-import type * as plans from "../plans.js";
 import type * as profile from "../profile.js";
+import type * as push from "../push.js";
+import type * as pushSubs from "../pushSubs.js";
+import type * as references from "../references.js";
 import type * as revisions from "../revisions.js";
 import type * as seed from "../seed.js";
 import type * as team from "../team.js";
@@ -64,6 +69,7 @@ import type * as viewer from "../viewer.js";
    */
   declare const fullApi: ApiFromModules<{
     "access": typeof access,
+"agenda": typeof agenda,
 "approvals": typeof approvals,
 "auth": typeof auth,
 "briefings": typeof briefings,
@@ -88,21 +94,25 @@ import type * as viewer from "../viewer.js";
 "lib/notify": typeof lib_notify,
 "lib/opportunities": typeof lib_opportunities,
 "lib/preview": typeof lib_preview,
+"lib/push": typeof lib_push,
+"lib/recipients": typeof lib_recipients,
 "lib/revisions": typeof lib_revisions,
 "lib/team": typeof lib_team,
 "mailer": typeof mailer,
 "media": typeof media,
-"notify": typeof notify,
 "notices": typeof notices,
+"notify": typeof notify,
 "opportunities": typeof opportunities,
 "otp": typeof otp,
+"panel": typeof panel,
 "pautas": typeof pautas,
+"plans": typeof plans,
 "presence": typeof presence,
 "previews": typeof previews,
-  "references": typeof references,
-"panel": typeof panel,
-"plans": typeof plans,
 "profile": typeof profile,
+"push": typeof push,
+"pushSubs": typeof pushSubs,
+"references": typeof references,
 "revisions": typeof revisions,
 "seed": typeof seed,
 "team": typeof team,

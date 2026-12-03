@@ -7,6 +7,9 @@ import type { Format, Status } from "@/lib/labels";
 
 export type MediaItem = { _id: string; order: number; kind: "imagem" | "video" | "link"; url: string | null; alt: string | null };
 
+/** Ponto marcado na arte. card = número do card (1, 2, 3...), x e y em %. */
+export type Pin = { card: number; x: number; y: number; label: string; draft?: boolean };
+
 const VERTICAL: Format[] = ["reels", "stories", "video"];
 
 /**
@@ -22,7 +25,17 @@ export function MediaViewer({
   onIndexChange,
   coverUrl = null,
   title = "Peça",
+  pins = [],
+  pinMode = false,
+  onPick,
+  onCancelPin,
+  jumpTo,
 }: {
+  pins?: Pin[];
+  pinMode?: boolean;
+  onPick?: (card: number, x: number, y: number) => void;
+  onCancelPin?: () => void;
+  jumpTo?: { index: number; key: number } | null;
   title?: string;
   coverUrl?: string | null;
   media: MediaItem[];
@@ -44,6 +57,18 @@ export function MediaViewer({
   const approved = status === "aprovado" || status === "agendado" || status === "publicado";
 
   useEffect(() => onIndexChange?.(index), [index, onIndexChange]);
+  useEffect(() => {
+    const el = track.current;
+    if (!jumpTo || !el) return;
+    el.scrollTo({ left: jumpTo.index * el.clientWidth, behavior: "smooth" });
+  }, [jumpTo]);
+
+  const pick = (i: number, e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+    const y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+    onPick?.(i + 1, x, y);
+  };
 
   const go = (i: number) => {
     const el = track.current;
@@ -108,16 +133,41 @@ export function MediaViewer({
                     </a>
                   </div>
                 ) : m.url ? (
-                  <button type="button" onClick={() => openAt(i)} aria-label={`Abrir o card ${i + 1} em tela cheia`} className="block size-full cursor-zoom-in">
+                  <button
+                    type="button"
+                    onClick={(e) => (pinMode ? pick(i, e) : openAt(i))}
+                    aria-label={pinMode ? `Marcar um ponto no card ${i + 1}` : `Abrir o card ${i + 1} em tela cheia`}
+                    className={`block size-full ${pinMode ? "cursor-crosshair" : "cursor-zoom-in"}`}
+                  >
                     <img src={m.url} alt={m.alt ?? `Card ${i + 1}`} className="size-full object-cover" draggable={false} />
                   </button>
                 ) : null}
+                {pins
+                  .filter((p) => p.card === i + 1)
+                  .map((p) => (
+                    <span
+                      key={`${p.label}-${p.x}-${p.y}`}
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-[13px] font-black shadow-[0_4px_14px_rgba(74,11,37,.45)] ${p.draft ? "animate-pulse bg-rosa text-vinho" : "bg-rosa-forte text-white"}`}
+                      style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                    >
+                      {p.label}
+                    </span>
+                  ))}
               </div>
             ))}
           </div>
         )}
 
-        {media[index] && media[index].kind !== "link" && media[index].url && (
+        {pinMode && (
+          <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-3 rounded-full bg-vinho py-1.5 pl-4 pr-1.5 text-[14px] font-semibold text-white shadow-[var(--shadow-flutua)]">
+            <span>{media[index]?.kind === "imagem" ? "Toque no ponto que quer comentar" : "Vá até um card de imagem"}</span>
+            <button type="button" onClick={onCancelPin} className="pointer-events-auto min-h-9 rounded-full bg-white/15 px-3 text-[13px] hover:bg-white/25">
+              Cancelar
+            </button>
+          </div>
+        )}
+        {!pinMode && media[index] && media[index].kind !== "link" && media[index].url && (
           <button
             type="button"
             onClick={() => openAt(index)}
